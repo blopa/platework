@@ -2,7 +2,6 @@ import { ArrowLeft } from 'lucide-react-native';
 
 import { useLabels } from '../config/hooks';
 import { overridable } from '../config/overridable';
-
 import { IconButton } from './IconButton';
 
 export type BackButtonProps = { onPress: () => void; testID?: string; accessibilityLabel?: string };

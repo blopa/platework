@@ -1,5 +1,5 @@
-import type { Theme } from '../theme/createTheme';
 import { readableInk } from '../../theme/color';
+import type { Theme } from '../theme/createTheme';
 import type { PlateSize, ToneName } from '../theme/skin';
 
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';

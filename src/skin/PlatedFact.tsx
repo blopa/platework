@@ -1,10 +1,10 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { type StyleProp, Text, type TextStyle } from 'react-native';
 
-import { SkinSurface } from './SkinSurface';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
 import type { ToneName } from '../theme/skin';
+import { SkinSurface } from './SkinSurface';
 
 type PlatedFactProps = {
   icon: LucideIcon;

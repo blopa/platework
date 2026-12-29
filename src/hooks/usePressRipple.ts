@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { Platform } from 'react-native';
 
-import { useTheme } from './useTheme';
 import { type PressRippleProps, pressRippleProps } from '../utils/pressRipple';
+import { useTheme } from './useTheme';
 
 export type PressRippleSurface = 'neutral' | 'media';
 

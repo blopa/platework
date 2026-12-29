@@ -1,10 +1,10 @@
 import { Quote } from 'lucide-react-native';
 import { type StyleProp, Text, type ViewStyle } from 'react-native';
 
-import { SkinBox } from '../skin/SkinBox';
 import { overridable } from '../config/overridable';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
+import { SkinBox } from '../skin/SkinBox';
 import { SKIN_BOX_TONES } from '../theme/skinBox';
 
 export type QuoteCalloutProps = {

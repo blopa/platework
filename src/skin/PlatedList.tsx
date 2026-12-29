@@ -2,11 +2,11 @@ import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import { type StyleProp, View, type ViewStyle } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 
-import { SkinSurface } from './SkinSurface';
 import { SurfaceColorProvider } from '../context/SurfaceColorContext';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
 import type { ToneName } from '../theme/skin';
+import { SkinSurface } from './SkinSurface';
 
 type PlatedListProps = {
   children: ReactNode;

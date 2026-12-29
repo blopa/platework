@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
-import { SkinSurface } from './SkinSurface';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
+import { SkinSurface } from './SkinSurface';
 
 const FIELD_CUT_SCALE = 0.4;
 

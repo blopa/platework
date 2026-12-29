@@ -1,8 +1,8 @@
-import { useLabels } from '../config/hooks';
 import { ActivityIndicator, Text, View } from 'react-native';
 
-import { SkinBox } from '../skin/SkinBox';
+import { useLabels } from '../config/hooks';
 import { useTheme } from '../hooks/useTheme';
+import { SkinBox } from '../skin/SkinBox';
 
 type ProgressIndicatorProps = {
   message?: string;

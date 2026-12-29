@@ -434,7 +434,7 @@ export function OptionsMultiSelector<T extends string | number>({
             onPress={() => {
               try {
                 onChange([] as any);
-              } catch (e) {}
+              } catch {}
 
               setSelectionEnabled(false);
             }}

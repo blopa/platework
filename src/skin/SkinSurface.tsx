@@ -13,17 +13,17 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
-import { DECORATIVE_SVG_PROPS } from '../utils/decorativeSvgProps';
-import { DecorLayer } from './DecorLayer';
-import type { DecorPlacement } from './decorTypes';
-import { FlexRules } from './FlexRules';
+import { overridable } from '../config/overridable';
 import { RestoredInkContext } from '../context/RestoredInkContext';
 import { SurfaceColorProvider } from '../context/SurfaceColorContext';
-import { overridable } from '../config/overridable';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
 import { isPlated, type PlatedSkin, type PlateSize, type Skin, type ToneName } from '../theme/skin';
 import { buildSlab } from '../theme/slabPath';
+import { DECORATIVE_SVG_PROPS } from '../utils/decorativeSvgProps';
+import { DecorLayer } from './DecorLayer';
+import type { DecorPlacement } from './decorTypes';
+import { FlexRules } from './FlexRules';
 
 type SurfaceSize = { width: number; height: number };
 

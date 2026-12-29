@@ -1,10 +1,10 @@
 import { type StyleProp, Text, type TextStyle, type ViewStyle } from 'react-native';
 
-import { SkinBox } from '../skin/SkinBox';
 import { overridable } from '../config/overridable';
 import { useDisplayFont } from '../hooks/useDisplayFont';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
+import { SkinBox } from '../skin/SkinBox';
 import { SKIN_BOX_TONES, type SkinBoxTone } from '../theme/skinBox';
 
 export type SkinTagProps = {

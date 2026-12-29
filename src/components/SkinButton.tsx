@@ -10,10 +10,15 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { useDisplayFont } from '../hooks/useDisplayFont';
+import { usePlatedSkin } from '../hooks/usePlatedSkin';
+import { useTheme } from '../hooks/useTheme';
 import { FlexRules } from '../skin/FlexRules';
 import { SkinSurface } from '../skin/SkinSurface';
 import { Sticker } from '../skin/Sticker';
 import { usePressTravel } from '../skin/usePressTravel';
+import { MAX_CHROME_FONT_SCALE } from '../theme/fontScale';
+import type { ToneName } from '../theme/skin';
 import { type ButtonIcon, renderButtonIcon } from './buttonIcon';
 import {
   BUTTON_WIDTH_CLASSES,
@@ -22,11 +27,6 @@ import {
   getButtonMetrics,
   getButtonSkinLook,
 } from './buttonMetrics';
-import { MAX_CHROME_FONT_SCALE } from '../theme/fontScale';
-import { useDisplayFont } from '../hooks/useDisplayFont';
-import { usePlatedSkin } from '../hooks/usePlatedSkin';
-import { useTheme } from '../hooks/useTheme';
-import type { ToneName } from '../theme/skin';
 
 export type SkinButtonProps = {
   label: string;
@@ -78,16 +78,16 @@ export function SkinButton({
   const press = usePressTravel();
   const isDisabled = disabled || loading;
   const baseLook = getButtonSkinLook(variant, size, isDisabled);
-  const look =
-    platedTone && !isDisabled
-      ? {
-          tone: platedTone,
-          plate: size === 'sm' ? ('sm' as const) : ('md' as const),
-          tier: stickerTone ? ('slab' as const) : baseLook.tier,
-        }
-      : stickerTone
-        ? { ...baseLook, tier: 'slab' as const }
-        : baseLook;
+  let look = baseLook;
+  if (platedTone && !isDisabled) {
+    look = {
+      tone: platedTone,
+      plate: size === 'sm' ? 'sm' : 'md',
+      tier: stickerTone ? 'slab' : baseLook.tier,
+    };
+  } else if (stickerTone) {
+    look = { ...baseLook, tier: 'slab' };
+  }
 
   let ink = skin.tones[look.tone].ink;
   if (isDisabled) {
@@ -199,37 +199,40 @@ export function SkinButton({
     ...(StyleSheet.flatten(style) as ViewStyle | undefined),
   };
 
-  return (
-    <FlexRules mode="strict">
-      {presentationOnly ? (
-        <View className={containerClassName} style={containerStyle} testID={testID}>
-          {face}
-        </View>
-      ) : isDisabled ? (
-        <View
-          className={containerClassName}
-          style={containerStyle}
-          accessibilityRole="button"
-          accessibilityLabel={accessibilityLabel}
-          accessibilityState={{ disabled: true, busy: loading }}
-          testID={testID}
-        >
-          {face}
-        </View>
-      ) : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={accessibilityLabel}
-          testID={testID}
-          className={containerClassName}
-          style={containerStyle}
-          onPress={onPress}
-          onPressIn={press.onPressIn}
-          onPressOut={press.onPressOut}
-        >
-          {face}
-        </Pressable>
-      )}
-    </FlexRules>
+  let button = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      testID={testID}
+      className={containerClassName}
+      style={containerStyle}
+      onPress={onPress}
+      onPressIn={press.onPressIn}
+      onPressOut={press.onPressOut}
+    >
+      {face}
+    </Pressable>
   );
+  if (presentationOnly) {
+    button = (
+      <View className={containerClassName} style={containerStyle} testID={testID}>
+        {face}
+      </View>
+    );
+  } else if (isDisabled) {
+    button = (
+      <View
+        className={containerClassName}
+        style={containerStyle}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        accessibilityState={{ disabled: true, busy: loading }}
+        testID={testID}
+      >
+        {face}
+      </View>
+    );
+  }
+
+  return <FlexRules mode="strict">{button}</FlexRules>;
 }

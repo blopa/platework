@@ -1,8 +1,8 @@
-import { useLabels } from '../../config/hooks';
 import { Trash2 } from 'lucide-react-native';
 import { FC } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { useLabels } from '../../config/hooks';
 import { useTheme } from '../../hooks/useTheme';
 
 type DeleteActionButtonProps = {

@@ -1,7 +1,7 @@
-import { useLabels } from '../config/hooks';
 import { Eye, EyeOff } from 'lucide-react-native';
 import { useState } from 'react';
 
+import { useLabels } from '../config/hooks';
 import { TextInput } from './TextInput';
 
 type SecretInputProps = {

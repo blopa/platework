@@ -17,6 +17,16 @@ const MEMPHIS_SWATCHES = Object.freeze({
   black: '#000000',
 });
 
+const FLAT_SKIN = Object.freeze({
+  id: 'flat',
+  outline: Object.freeze({ regular: 0, strong: 0 }),
+  plateOffset: Object.freeze({ sm: 0, md: 0, lg: 0 }),
+  cut: Object.freeze({ chamfer: 0, slant: 0, jitter: 0 }),
+  pressTravel: 0,
+  decorDensity: 0,
+  displayFont: null,
+});
+
 const PLATED_GEOMETRY = Object.freeze({
   outline: Object.freeze({ regular: 2, strong: 3 }),
   plateOffset: Object.freeze({ sm: 4, md: 6, lg: 8 }),
@@ -29,7 +39,7 @@ const PLATED_GEOMETRY = Object.freeze({
 const PLATED_SKIN = Object.freeze({ id: 'plated', ...PLATED_GEOMETRY });
 const MEMPHIS_SKIN = Object.freeze({ id: 'memphis', ...PLATED_GEOMETRY });
 
-const SKINS = Object.freeze({ plated: PLATED_SKIN, memphis: MEMPHIS_SKIN });
+const SKINS = Object.freeze({ flat: FLAT_SKIN, plated: PLATED_SKIN, memphis: MEMPHIS_SKIN });
 
 function createMemphisTones() {
   const swatches = MEMPHIS_SWATCHES;
@@ -220,6 +230,7 @@ function createBackgroundPalette(skinPalette, palette, mode) {
 module.exports = {
   createBackgroundPalette,
   createPaletteTones,
+  FLAT_SKIN,
   MEMPHIS_SKIN,
   MEMPHIS_SWATCHES,
   MEMPHIS_TONES,

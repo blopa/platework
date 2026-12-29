@@ -1,14 +1,14 @@
 import type { ComponentType } from 'react';
 import { Pressable, type StyleProp, Text, type TextStyle, View } from 'react-native';
 
-import { SkinSurface } from './SkinSurface';
-import { usePressTravel } from './usePressTravel';
 import { useDisplayFont } from '../hooks/useDisplayFont';
 import { useMeasuredWidth } from '../hooks/useMeasuredWidth';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
-import { fitLabelFontSize, fitLineFontSize, lineHeightFor } from '../utils/fitText';
 import type { ToneName } from '../theme/skin';
+import { fitLabelFontSize, fitLineFontSize, lineHeightFor } from '../utils/fitText';
+import { SkinSurface } from './SkinSurface';
+import { usePressTravel } from './usePressTravel';
 
 const DISPLAY_GLYPH_RATIO = 0.66;
 

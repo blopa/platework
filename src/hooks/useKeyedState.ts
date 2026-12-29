@@ -15,7 +15,7 @@ export function useKeyedState<T = never>(
 
   if (!sameDeps(slot.deps, deps)) {
     current = { deps, value: seed(slot) };
-    // The one place state follows its key: the key and the value change in one update, so React keeps or drops them together.
+    // eslint-disable-next-line local/no-render-phase-set-state -- the one place state follows its key: key and value change in one update, so React keeps or drops them together
     setSlot(current);
   }
 

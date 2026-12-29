@@ -6,7 +6,6 @@ import { overridable } from '../config/overridable';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
 import { SkinSurface } from '../skin/SkinSurface';
-
 import { GradientFill } from './GradientFill';
 
 export type SliderProps = {

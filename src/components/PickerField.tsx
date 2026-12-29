@@ -1,5 +1,5 @@
-import { Pencil, X } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
+import { Pencil, X } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 

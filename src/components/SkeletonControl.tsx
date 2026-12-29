@@ -1,9 +1,9 @@
 import { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { useTheme } from '../hooks/useTheme';
 import { SkinBox } from '../skin/SkinBox';
 import { SKELETON_HIDDEN_PROPS } from './SkeletonLoader';
-import { useTheme } from '../hooks/useTheme';
 
 type SkeletonControlProps = {
   sizedBy: ReactNode;

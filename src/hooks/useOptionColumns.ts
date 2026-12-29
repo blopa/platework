@@ -1,5 +1,5 @@
-import { useMeasuredWidth } from './useMeasuredWidth';
 import { labelsFitEvenly, WORD_GLYPH_RATIO } from '../utils/fitText';
+import { useMeasuredWidth } from './useMeasuredWidth';
 
 type OptionColumnsOptions = {
   fontSize: number;

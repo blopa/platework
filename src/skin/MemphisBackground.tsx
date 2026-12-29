@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, G, Path, Pattern, Rect } from 'react-native-svg';
 
+import { useTheme } from '../hooks/useTheme';
 import { DECORATIVE_SVG_PROPS } from '../utils/decorativeSvgProps';
 import {
   LAUNCH_ART,
@@ -13,7 +14,6 @@ import {
   MEMPHIS_WRAPPED_COLUMNS as WRAPPED_COLUMNS,
   type MemphisSurface,
 } from './memphisArt';
-import { useTheme } from '../hooks/useTheme';
 
 type MemphisBackgroundProps = {
   surface?: MemphisSurface;

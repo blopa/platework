@@ -1,12 +1,12 @@
-import { useLabels } from '../config/hooks';
 import { Plus } from 'lucide-react-native';
 import { type ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { SkeletonLoader } from '../components/SkeletonLoader';
+import { useLabels } from '../config/hooks';
+import { useTheme } from '../hooks/useTheme';
 import { PlatedKey } from './PlatedKey';
 import { PlatedOptionCard } from './PlatedOptionRow';
-import { SkeletonLoader } from '../components/SkeletonLoader';
-import { useTheme } from '../hooks/useTheme';
 
 const ADD_KEY_SIZE = 36;
 

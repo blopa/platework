@@ -1,9 +1,9 @@
-import { useLabels } from '../config/hooks';
 import { LucideIcon, RefreshCw } from 'lucide-react-native';
 import { Text, View } from 'react-native';
 
-import { SkinBox, SkinPressable, useSkinInk } from '../skin/SkinBox';
+import { useLabels } from '../config/hooks';
 import { useTheme } from '../hooks/useTheme';
+import { SkinBox, SkinPressable, useSkinInk } from '../skin/SkinBox';
 
 type ErrorStateCardProps = {
   icon: LucideIcon;

@@ -100,6 +100,7 @@ describe('buildSlab', () => {
       for (const point of points) {
         expect(Number.isFinite(point.x) && Number.isFinite(point.y)).toBe(true);
       }
+
       for (const point of left) {
         expect(Math.min(point.y, 30 - point.y)).toBeLessThanOrEqual(10 + 0.1);
       }

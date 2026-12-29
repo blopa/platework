@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react';
+
 import { Halftone } from '../../src/skin/decor/Halftone';
 import { Sparks } from '../../src/skin/decor/Sparks';
 import { Squiggle } from '../../src/skin/decor/Squiggle';

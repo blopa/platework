@@ -4,10 +4,10 @@ import { Pressable, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { overridable } from '../config/overridable';
+import { useTheme } from '../hooks/useTheme';
 import { SkinSurface } from '../skin/SkinSurface';
 import { Sticker } from '../skin/Sticker';
 import { ChevronIndicator } from './ChevronIndicator';
-import { useTheme } from '../hooks/useTheme';
 
 export type AccordionProps = {
   title: string;

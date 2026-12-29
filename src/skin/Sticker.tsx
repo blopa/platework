@@ -7,11 +7,11 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { SkinSurface } from './SkinSurface';
 import { overridable } from '../config/overridable';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
 import type { ToneName } from '../theme/skin';
+import { SkinSurface } from './SkinSurface';
 
 export type StickerProps = {
   children: (ink: string) => ReactNode;

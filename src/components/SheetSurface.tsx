@@ -6,7 +6,6 @@ import { overridable } from '../config/overridable';
 import { useTheme } from '../hooks/useTheme';
 import { MemphisBackground } from '../skin/MemphisBackground';
 import { SkinSurface } from '../skin/SkinSurface';
-
 import { sheetSurfaceColor } from './sheetSurfaceColor';
 
 export type SheetSurfaceProps = {

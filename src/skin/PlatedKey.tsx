@@ -1,11 +1,11 @@
 import { type ReactNode } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 
-import { SkinSurface } from './SkinSurface';
-import { usePressTravel } from './usePressTravel';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
 import type { ToneName } from '../theme/skin';
+import { SkinSurface } from './SkinSurface';
+import { usePressTravel } from './usePressTravel';
 
 type PlatedKeyProps = Pick<
   PressableProps,

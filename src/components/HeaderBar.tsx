@@ -6,7 +6,6 @@ import { useDisplayFont } from '../hooks/useDisplayFont';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
 import { MAX_CHROME_FONT_SCALE } from '../theme/fontScale';
-
 import { BackButton } from './BackButton';
 
 export type HeaderBarProps = {

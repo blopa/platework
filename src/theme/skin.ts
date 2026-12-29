@@ -2,21 +2,12 @@ import { THEME_DEFINITIONS } from '../../theme/registry';
 import {
   createBackgroundPalette,
   createPaletteTones,
+  FLAT_SKIN,
   MEMPHIS_SKIN,
   MEMPHIS_SWATCHES,
   MEMPHIS_TONES,
   PLATED_SKIN,
 } from '../../theme/skin';
-
-/** A skin with no outline, plate or cut: what a host passes to draw things unplated. */
-const ZERO_SKIN = {
-  outline: { regular: 0, strong: 0 },
-  plateOffset: { sm: 0, md: 0, lg: 0 },
-  cut: { chamfer: 0, slant: 0, jitter: 0 },
-  pressTravel: 0,
-  decorDensity: 0,
-  displayFont: null,
-};
 
 export type SkinId = Skin['id'];
 
@@ -164,8 +155,7 @@ export function resolveSkin(
   }
 
   return {
-    ...ZERO_SKIN,
-    id: 'flat',
+    ...FLAT_SKIN,
     hasBackground,
     backgroundStrength,
     background,

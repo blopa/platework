@@ -9,11 +9,11 @@ import {
   View,
 } from 'react-native';
 
-import { SkinSurface } from './SkinSurface';
-import { usePressTravel } from './usePressTravel';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
 import { tiltFor, type ToneName } from '../theme/skin';
+import { SkinSurface } from './SkinSurface';
+import { usePressTravel } from './usePressTravel';
 
 const ROW_TONES: ToneName[] = ['pink', 'cyan', 'yellow', 'orange', 'lilac'];
 const TILE_SIZE = 44;

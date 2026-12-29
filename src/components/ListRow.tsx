@@ -113,6 +113,12 @@ function PlatedListRow({
     iconColor ??
     (isGrouped && !picked ? theme.colors.text.secondary : theme.colors.accent.primary);
 
+  let rowStyle = style;
+  if (pickedFill) {
+    const fill = { backgroundColor: pickedFill };
+    rowStyle = style ? [fill, style] : fill;
+  }
+
   const renderIcon = (ink: string) => (Icon ? <Icon size={theme.iconSize.md} color={ink} /> : null);
 
   const rowProps: ComponentProps<typeof Pressable> = {
@@ -124,11 +130,7 @@ function PlatedListRow({
     onPress,
     testID,
     ...ripple,
-    style: pickedFill
-      ? style
-        ? [{ backgroundColor: pickedFill }, style]
-        : { backgroundColor: pickedFill }
-      : style,
+    style: rowStyle,
     className: `flex-row items-center gap-3 py-3 ${
       flush && isGrouped ? 'min-h-14 px-6 active:bg-ink/5' : 'px-4 active:opacity-80'
     } ${isGrouped && !flush ? 'min-h-[52px]' : 'min-h-14'} ${surface} ${choiceBorder}${
@@ -136,18 +138,20 @@ function PlatedListRow({
     }`,
   };
 
+  let leadingIcon: ReactNode = null;
+  if (Icon) {
+    leadingIcon = cramped ? (
+      renderIcon(leadingIconColor)
+    ) : (
+      <Sticker tone={resolvedStickerTone} tilt={stickerTilt ?? 0}>
+        {renderIcon}
+      </Sticker>
+    );
+  }
+
   const content = (
     <>
-      {leading ??
-        (Icon ? (
-          cramped ? (
-            renderIcon(leadingIconColor)
-          ) : (
-            <Sticker tone={resolvedStickerTone} tilt={stickerTilt ?? 0}>
-              {renderIcon}
-            </Sticker>
-          )
-        ) : null)}
+      {leading ?? leadingIcon}
       <View className="min-w-0 flex-1">
         {overline ? (
           <Text className="text-xs font-medium text-text-secondary">{overline}</Text>

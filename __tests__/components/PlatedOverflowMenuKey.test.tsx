@@ -39,6 +39,7 @@ it('uses the same small offset in card, header and session overflow menus', () =
     expect(hasPlate(button, plated.skin.plateOffset.sm)).toBe(true);
     fireEvent.click(button);
   }
+
   expect(onPress).toHaveBeenCalledTimes(4);
 });
 

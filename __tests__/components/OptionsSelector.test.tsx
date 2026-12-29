@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 
-import { OptionsSelector } from '../../src/components/OptionsSelector';
 import type { SelectorOption } from '../../src/components/OptionsMultiSelector/utils';
+import { OptionsSelector } from '../../src/components/OptionsSelector';
 import { createTheme } from '../../src/theme/createTheme';
 import { renderWithTheme } from '../../test-utils/renderWithTheme';
 

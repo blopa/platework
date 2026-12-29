@@ -128,6 +128,26 @@ export function createPaletteTones(
     outline: any;
   }>;
 }>;
+export const FLAT_SKIN: Readonly<{
+  id: 'flat';
+  outline: Readonly<{
+    regular: 0;
+    strong: 0;
+  }>;
+  plateOffset: Readonly<{
+    sm: 0;
+    md: 0;
+    lg: 0;
+  }>;
+  cut: Readonly<{
+    chamfer: 0;
+    slant: 0;
+    jitter: 0;
+  }>;
+  pressTravel: 0;
+  decorDensity: 0;
+  displayFont: null;
+}>;
 export const MEMPHIS_SKIN: Readonly<{
   outline: Readonly<{
     regular: 2;
@@ -238,6 +258,7 @@ export const PLATED_SKIN: Readonly<{
   id: 'plated';
 }>;
 export const SKINS: Readonly<{
+  flat: typeof FLAT_SKIN;
   plated: Readonly<{
     outline: Readonly<{
       regular: 2;

@@ -5,7 +5,6 @@ import { Pressable, type StyleProp, Text, View, type ViewStyle } from 'react-nat
 import { overridable } from '../config/overridable';
 import { useTheme } from '../hooks/useTheme';
 import { FieldSurface } from '../skin/FieldSurface';
-
 import { ChevronIndicator } from './ChevronIndicator';
 
 export type PickerButtonProps = {

@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 
-import { Sticker } from '../skin/Sticker';
 import { useTheme } from '../hooks/useTheme';
+import { Sticker } from '../skin/Sticker';
 import type { ToneName } from '../theme/skin';
 
 type IconBadgeProps = {

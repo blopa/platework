@@ -5,7 +5,6 @@ import { overridable } from '../config/overridable';
 import { useDisplayFont } from '../hooks/useDisplayFont';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import { useTheme } from '../hooks/useTheme';
-
 import { BackButton } from './BackButton';
 
 const HEADER_TITLE_BASIS = 140;

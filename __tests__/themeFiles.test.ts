@@ -37,6 +37,7 @@ describe('theme files', () => {
     for (const [key, value] of colourEntries(base.colorScheme)) {
       expect({ key, ok: typeof value === 'string' && HEX.test(value) }).toEqual({ key, ok: true });
     }
+
     expect(Object.keys(base.colorScheme.alphas!).sort()).toEqual([
       'borderDefault',
       'borderLight',
@@ -78,6 +79,7 @@ describe('theme files', () => {
       });
       expect({ key, ok: typeof value === 'string' && HEX.test(value) }).toEqual({ key, ok: true });
     }
+
     if (theme.colorScheme.alphas) {
       expect(Object.keys(theme.colorScheme.alphas).sort()).toEqual([
         'borderDefault',

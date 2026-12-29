@@ -1,8 +1,8 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { type AccessibilityState, Pressable, Text } from 'react-native';
 
-import { ChevronIndicator, isChevronIcon } from './ChevronIndicator';
 import { useTheme } from '../hooks/useTheme';
+import { ChevronIndicator, isChevronIcon } from './ChevronIndicator';
 
 export type TextButtonTone = 'accent' | 'danger' | 'muted' | 'inherit';
 

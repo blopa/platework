@@ -21,6 +21,7 @@ jest.mock('react-native-reanimated', () => {
     if (seen.current && !isAnimated) {
       mockDetachedAnimatedStyles.push('Animated.View lost its animated style while mounted');
     }
+
     seen.current = seen.current || isAnimated;
 
     return require('react').createElement(View, {

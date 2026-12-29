@@ -8,7 +8,7 @@ import { renderWithTheme } from '../../test-utils/renderWithTheme';
 
 jest.mock('../../src/skin/memphisArt', () => {
   const actual = jest.requireActual('../../src/skin/memphisArt');
-  const [first, second, third, fourth] = actual.MEMPHIS_ART;
+  const [, second, third, fourth] = actual.MEMPHIS_ART;
   return { ...actual, LAUNCH_ART: { screen: third, modal: second, sheet: fourth } };
 });
 
@@ -107,6 +107,7 @@ describe('MemphisBackground', () => {
         ...Array.from(svg.querySelectorAll(':scope > path')).map((p) => p.getAttribute('d')),
       ];
     };
+
     expect(drawn()).toEqual(['xMidYMid slice', ...Object.values(MEMPHIS_ART[2])]);
 
     rerender(<MemphisBackground surface="modal" />);

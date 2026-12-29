@@ -69,6 +69,7 @@ describe('overrides', () => {
 
       return children;
     };
+
     const onChangeText = jest.fn();
     render(
       <ThemeContextProvider theme={THEME} config={{ overrides: { 'TextInput.Box': OwnBox } }}>
@@ -109,6 +110,7 @@ describe('default props', () => {
 
       return null;
     };
+
     render(
       <ThemeContextProvider
         theme={THEME}

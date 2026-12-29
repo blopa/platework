@@ -1,14 +1,14 @@
-import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { type StyleProp, View, type ViewStyle } from 'react-native';
 
+import { overridable } from '../config/overridable';
+import { usePlatedSkin } from '../hooks/usePlatedSkin';
+import type { SkinTone } from '../theme/skin';
 import { Halftone } from './decor/Halftone';
 import { Sparks } from './decor/Sparks';
 import { Squiggle } from './decor/Squiggle';
 import { Stairs } from './decor/Stairs';
 import { Triangle } from './decor/Triangle';
 import type { DecorPlacement } from './decorTypes';
-import { overridable } from '../config/overridable';
-import { usePlatedSkin } from '../hooks/usePlatedSkin';
-import type { SkinTone } from '../theme/skin';
 
 const DEFAULT_SIZE = { squiggle: 56, triangle: 28, sparks: 26, stairs: 40, halftone: 0 } as const;
 const STAIR_STEPS = 4;

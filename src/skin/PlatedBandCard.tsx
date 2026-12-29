@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { PlatedList } from './PlatedList';
-import { usePressTravel } from './usePressTravel';
 import { useDisplayFont } from '../hooks/useDisplayFont';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import type { ToneName } from '../theme/skin';
+import { PlatedList } from './PlatedList';
+import { usePressTravel } from './usePressTravel';
 
 const HEADER_LAYOUTS = {
   early: { row: 'flex-wrap', title: 'grow basis-[150px]' },

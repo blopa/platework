@@ -176,12 +176,17 @@ function PlatedSegmentedControl({
     alignSelf = fullWidth ? 'stretch' : 'flex-start';
   }
 
+  let groupStyle = style;
+  if (alignSelf) {
+    groupStyle = style ? [{ alignSelf }, style] : { alignSelf };
+  }
+
   return (
     <View
       accessibilityRole="radiogroup"
       onLayout={onLayout}
       className={className}
-      style={alignSelf ? (style ? [{ alignSelf }, style] : { alignSelf }) : style}
+      style={groupStyle}
       {...{ onKeyDown }}
     >
       <SkinSurface
