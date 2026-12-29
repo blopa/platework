@@ -7,6 +7,12 @@ import { useDisplayFont } from '../hooks/useDisplayFont';
 import { usePlatedSkin } from '../hooks/usePlatedSkin';
 import type { ToneName } from '../theme/skin';
 
+const HEADER_LAYOUTS = {
+  early: { row: 'flex-wrap', title: 'grow basis-[150px]' },
+  whenNeeded: { row: 'flex-wrap', title: 'shrink grow basis-auto' },
+  never: { row: '', title: 'shrink grow basis-0' },
+};
+
 type PlatedBandCardProps = {
   tone: ToneName;
   plateTone?: ToneName;
@@ -16,7 +22,7 @@ type PlatedBandCardProps = {
   leading?: ReactNode;
   trailing?: ReactNode;
   children: ReactNode;
-  trailingStaysBeside?: boolean;
+  trailingWraps?: keyof typeof HEADER_LAYOUTS;
   ruled?: boolean;
   onPress?: () => void;
   testID?: string;
@@ -31,7 +37,7 @@ export function PlatedBandCard({
   leading,
   trailing,
   children,
-  trailingStaysBeside = false,
+  trailingWraps = 'early',
   ruled = false,
   onPress,
   testID,
@@ -39,6 +45,30 @@ export function PlatedBandCard({
   const displayFont = useDisplayFont();
   const { fill, ink, inkSoft } = usePlatedSkin().tones[tone];
   const press = usePressTravel();
+  const layout = HEADER_LAYOUTS[trailingWraps];
+
+  const heading = (
+    <>
+      {leading}
+      <View className={`min-w-0 ${layout.title}`}>
+        <Text
+          accessibilityRole="header"
+          className="pr-1 text-base font-semibold"
+          style={[
+            { color: ink, textDecorationLine: titleStruck ? 'line-through' : 'none' },
+            displayFont,
+          ]}
+        >
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text className="text-xs font-semibold" style={{ color: inkSoft }}>
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+    </>
+  );
 
   const card = (
     <PlatedList
@@ -47,29 +77,16 @@ export function PlatedBandCard({
       testID={testID}
       header={
         <View
-          className={`flex-row items-center gap-2 px-3 py-3 ${trailingStaysBeside ? '' : 'flex-wrap'}`}
+          className={`flex-row items-center gap-2 px-3 py-3 ${layout.row}`}
           style={{ backgroundColor: fill }}
         >
-          {leading}
-          <View
-            className={`min-w-0 grow ${trailingStaysBeside ? 'shrink basis-0' : 'basis-[150px]'}`}
-          >
-            <Text
-              accessibilityRole="header"
-              className="pr-1 text-base font-semibold"
-              style={[
-                { color: ink, textDecorationLine: titleStruck ? 'line-through' : 'none' },
-                displayFont,
-              ]}
-            >
-              {title}
-            </Text>
-            {subtitle ? (
-              <Text className="text-xs font-semibold" style={{ color: inkSoft }}>
-                {subtitle}
-              </Text>
-            ) : null}
-          </View>
+          {trailingWraps === 'whenNeeded' ? (
+            <View className="min-w-0 shrink grow basis-auto flex-row items-center gap-2">
+              {heading}
+            </View>
+          ) : (
+            heading
+          )}
           {trailing ? <View className="ml-auto shrink-0 flex-row gap-1">{trailing}</View> : null}
         </View>
       }
