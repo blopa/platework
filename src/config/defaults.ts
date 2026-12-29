@@ -10,6 +10,7 @@ export const DEFAULT_LABELS: ThemeLabels = {
   decreaseValue: 'Decrease value',
   deleteItem: 'Delete item',
   deleteItems: 'Delete items',
+  dismiss: 'Dismiss',
   done: 'Done',
   edit: 'Edit',
   hideValue: 'Hide value',

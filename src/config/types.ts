@@ -9,6 +9,7 @@ export type ThemeLabels = {
   decreaseValue: string;
   deleteItem: string;
   deleteItems: string;
+  dismiss: string;
   done: string;
   edit: string;
   hideValue: string;
@@ -53,9 +54,12 @@ export type FontErrorHandler = (error: unknown, family: string) => void;
 /** Every component, and slot of one, a host app can replace or give default props. */
 export type OverrideName =
   | 'Accordion.Segment'
+  | 'ActionButton'
   | 'BackButton'
+  | 'BigNumberInput.Box'
   | 'Button'
   | 'CalendarMonth.Day'
+  | 'CardStatRow'
   | 'CheckBoxIndicator'
   | 'CheckRadioBox'
   | 'ChevronIndicator'
@@ -70,6 +74,7 @@ export type OverrideName =
   | 'GenericCard'
   | 'HeaderBar.Frame'
   | 'IconButton'
+  | 'InfoCard.Surface'
   | 'ListAddButton'
   | 'ListGroup'
   | 'ListRow'
@@ -77,19 +82,29 @@ export type OverrideName =
   | 'ModalFooter'
   | 'ModalHeader.Accent'
   | 'ModalHeader.Frame'
+  | 'NavBar.Frame'
+  | 'NavBarCenterButton'
+  | 'NavBarItem'
   | 'NewNumericalInput.Box'
   | 'NewNumericalInput.StepButton'
   | 'NumericInput.Box'
   | 'NumericInput.StepButton'
   | 'NumericTextField.Box'
+  | 'OptionCard'
   | 'OptionsMultiSelector.Row'
   | 'OptionsSelector.Row'
   | 'PickerButton'
+  | 'PickerField.EditBadge'
+  | 'PickerField.Icon'
   | 'ProgressBar'
   | 'QuoteCallout'
+  | 'RadioCard'
   | 'ScrollCueKey'
   | 'SectionLabel'
   | 'SegmentedControl'
+  | 'SelectableCard.Check'
+  | 'SelectableCard.Surface'
+  | 'SettingsCard'
   | 'SheetGrip'
   | 'SheetSurface'
   | 'SkinBox'
@@ -98,6 +113,7 @@ export type OverrideName =
   | 'SkinTag'
   | 'Slider'
   | 'Snackbar.Body'
+  | 'StatCard'
   | 'StatStrip.Tiles'
   | 'StepperInlineInput.Box'
   | 'StepperInlineInput.StepButton'
@@ -109,7 +125,8 @@ export type OverrideName =
   | 'TextInput.Box'
   | 'TextInput.Label'
   | 'ToggleInput'
-  | 'WeekdayPicker';
+  | 'WeekdayPicker'
+  | 'WheelPicker.Band';
 
 export type ThemeConfig = {
   /** Replaces a component, or one of its slots, everywhere it is drawn. */

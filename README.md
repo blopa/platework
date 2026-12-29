@@ -1,7 +1,7 @@
 # platework
 
 A plated design system for React Native, Expo and the web: thick outlines, hard offset plates instead of soft
-shadows, cut slabs, stickers and a heavy italic display face. Nine colour themes, about seventy components, and a way
+shadows, cut slabs, stickers and a heavy italic display face. Nine colour themes, about ninety components, and a way
 to replace any of them with your own.
 
 It draws one look, the plated one. Everything about that look can be changed from your app: colours come from the
@@ -181,6 +181,35 @@ message and reports when it is swiped away: which message is on screen, and for 
 
 `ChipScroller` scrolls with React Native's `ScrollView`. If your screens have a swipe gesture that takes the drag from
 it, pass the one from `react-native-gesture-handler` as `overrides: { 'ChipScroller.ScrollView': ScrollView }`.
+
+## Bottom bars, footers and pickers
+
+`NavBar` is the box of a bottom bar. Put a `NavBarItem` in it for each tab, and a `NavBarCenterButton` if you have one.
+Pass the phone's bottom safe area as `bottomInset`. Which tab is active and where a tap goes is up to your router.
+
+```tsx
+<NavBar bottomInset={insets.bottom}>
+  <NavBarItem icon={Home} label="Home" active={tab === 'home'} onPress={() => go('home')} />
+  <NavBarCenterButton
+    icon={Camera}
+    accessibilityLabel="Take a photo"
+    active={false}
+    onPress={openCamera}
+  />
+  <NavBarItem
+    icon={User}
+    label="Profile"
+    active={tab === 'profile'}
+    onPress={() => go('profile')}
+  />
+</NavBar>
+```
+
+`PinnedFooter` floats over the bottom of its parent and fades into the background. `onHeightChange` tells you how much
+room to leave under the content.
+
+`WheelPicker` is one scrolling column. Put two or three side by side for a time or a height. `PickerField` is the field
+that opens a picker: it draws the box and the edit icon, and you draw the value.
 
 ## Text, haptics and numbers
 
