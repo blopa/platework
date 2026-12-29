@@ -43,6 +43,8 @@ export type FontLoader = {
   load: (family: string) => Promise<unknown>;
 };
 
+export type FontErrorHandler = (error: unknown, family: string) => void;
+
 /** Every component, and slot of one, a host app can replace or give default props. */
 export type OverrideName =
   | 'Accordion.Segment'
@@ -98,4 +100,6 @@ export type ThemeConfig = {
   haptics?: Partial<ThemeHaptics>;
   numberFormat?: ThemeNumberFormat;
   fontLoader?: FontLoader;
+  /** Called when the display font fails to load. Left out, the failure is a console warning. */
+  onFontError?: FontErrorHandler;
 };

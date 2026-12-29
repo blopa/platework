@@ -132,6 +132,7 @@ export { StickerText, type StickerTextProps } from './skin/StickerText';
 export { usePressTravel } from './skin/usePressTravel';
 
 export type {
+  FontErrorHandler,
   FontLoader,
   OverrideName,
   ThemeConfig,

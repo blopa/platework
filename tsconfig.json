@@ -7,5 +7,5 @@
     "resolveJsonModule": true,
     "types": ["jest", "node"]
   },
-  "include": ["src/**/*", "expo.ts", "nativewind-env.d.ts", "__tests__/**/*"]
+  "include": ["src/**/*", "expo.ts", "nativewind-env.d.ts", "__tests__/**/*", "test-utils/**/*"]
 }

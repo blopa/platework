@@ -81,7 +81,15 @@ Headings use Rubik ExtraBold Italic, which is in `assets/fonts/rubik` (SIL Open 
 
 - **Web:** an `@font-face` your page declares under `Rubik_800ExtraBold_Italic` is used without a loader.
 
-Until the font is ready, or without a loader, headings use the system font.
+Until the font is ready, or without a loader, headings use the system font. If it fails to load they stay that way
+and the library logs a warning. To send the failure to your error tracker instead, pass `onFontError`:
+
+```tsx
+const config = {
+  fontLoader: expoFontLoader,
+  onFontError: (error, family) => reportError(error, { family }),
+};
+```
 
 ## Themes
 

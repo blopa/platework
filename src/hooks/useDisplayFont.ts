@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import type { TextStyle } from 'react-native';
 
-import type { FontLoader } from '../config/types';
+import type { FontErrorHandler, FontLoader } from '../config/types';
 import { useThemeConfig } from '../config/useThemeConfig';
 import { loadDeclaredFontFace } from '../utils/declaredFontFace';
 import { useTheme } from './useTheme';
@@ -28,7 +28,14 @@ function load(family: string, loader: FontLoader | undefined): Promise<unknown> 
   return loader ? loader.load(family) : null;
 }
 
-function requestFont(family: string, loader: FontLoader | undefined) {
+const warn: FontErrorHandler = (error, family) =>
+  console.warn(`[platework] Could not load ${family}`, error);
+
+function requestFont(
+  family: string,
+  loader: FontLoader | undefined,
+  onError: FontErrorHandler = warn
+) {
   if (requested.has(family) || isReady(family, loader)) {
     return;
   }
@@ -41,7 +48,7 @@ function requestFont(family: string, loader: FontLoader | undefined) {
   requested.add(family);
   loading
     .then(() => listeners.forEach((listener) => listener()))
-    .catch((error) => console.warn(`[platework] Could not load ${family}`, error))
+    .catch((error: unknown) => onError(error, family))
     .finally(() => requested.delete(family));
 }
 
@@ -51,21 +58,21 @@ function requestFont(family: string, loader: FontLoader | undefined) {
  */
 export function useDisplayFont(): TextStyle {
   const { skin } = useTheme();
-  const { fontLoader } = useThemeConfig();
+  const { fontLoader, onFontError } = useThemeConfig();
   const family = skin.displayFont?.family ?? null;
 
   const subscribe = useCallback(
     (listener: () => void) => {
       listeners.add(listener);
       if (family) {
-        requestFont(family, fontLoader);
+        requestFont(family, fontLoader, onFontError);
       }
 
       return () => {
         listeners.delete(listener);
       };
     },
-    [family, fontLoader]
+    [family, fontLoader, onFontError]
   );
   const ready = useSyncExternalStore(
     subscribe,
