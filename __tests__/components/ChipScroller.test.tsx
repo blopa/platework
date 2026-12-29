@@ -47,7 +47,7 @@ const FakeScrollView = forwardRef(function FakeScrollView(
 });
 
 const retro = createTheme('kinetic-retro');
-const config = { overrides: { 'ChipScroller.ScrollView': FakeScrollView } };
+const config = { chipScrollView: FakeScrollView };
 
 function Option({ label }: { label: string; selected?: boolean }) {
   return <span>{label}</span>;

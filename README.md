@@ -180,7 +180,7 @@ backdrop, the drag gesture, safe areas and keyboard handling are yours, so they 
 message and reports when it is swiped away: which message is on screen, and for how long, is up to you.
 
 `ChipScroller` scrolls with React Native's `ScrollView`. If your screens have a swipe gesture that takes the drag from
-it, pass the one from `react-native-gesture-handler` as `overrides: { 'ChipScroller.ScrollView': ScrollView }`.
+it, pass the one from `react-native-gesture-handler` as `chipScrollView` in the config.
 
 ## Bottom bars, footers and pickers
 

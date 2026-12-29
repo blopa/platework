@@ -216,10 +216,8 @@ type SlotProps = {
 
 type DrawnByItsParts = 'CheckRadioBox';
 
-type HostBehaviour = 'ChipScroller.ScrollView';
-
 type FlatOverrides = {
-  [Slot in Exclude<OverrideName, DrawnByItsParts | HostBehaviour>]: ComponentType<SlotProps[Slot]>;
+  [Slot in Exclude<OverrideName, DrawnByItsParts>]: ComponentType<SlotProps[Slot]>;
 };
 
 export const FLAT_OVERRIDES: FlatOverrides = {

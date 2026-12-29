@@ -1,21 +1,7 @@
-import {
-  Children,
-  isValidElement,
-  type ReactNode,
-  type Ref,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import {
-  ScrollView,
-  type ScrollViewInstance,
-  type ScrollViewProps,
-  View,
-  type ViewStyle,
-} from 'react-native';
+import { Children, isValidElement, type ReactNode, useEffect, useRef, useState } from 'react';
+import { ScrollView, type ScrollViewInstance, View, type ViewStyle } from 'react-native';
 
-import { overridable } from '../config/overridable';
+import { useThemeConfig } from '../config/useThemeConfig';
 import { useSurfaceColor } from '../context/SurfaceColorContext';
 import { useTheme } from '../hooks/useTheme';
 import { hidesContentToTheRight } from '../utils/scrollOverflow';
@@ -28,11 +14,6 @@ const EDGE_FADE_STOPS: readonly FadeStop[] = [
   { at: 0.7, opacity: 0.75 },
   { at: 1, opacity: 1 },
 ];
-
-const ChipRowScrollView = overridable<ScrollViewProps & { ref?: Ref<ScrollViewInstance> }>(
-  'ChipScroller.ScrollView',
-  ScrollView
-);
 
 export type ChipScrollerProps = {
   children: ReactNode;
@@ -56,6 +37,7 @@ export function ChipScroller({
   fadeTestID,
 }: ChipScrollerProps) {
   const theme = useTheme();
+  const { chipScrollView: ChipRowScrollView = ScrollView } = useThemeConfig();
   const surface = useSurfaceColor();
   const [viewportWidth, setViewportWidth] = useState(0);
   const [contentWidth, setContentWidth] = useState(0);

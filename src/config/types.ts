@@ -1,4 +1,5 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, Ref } from 'react';
+import type { ScrollViewInstance, ScrollViewProps } from 'react-native';
 
 export type ThemeLabels = {
   add: string;
@@ -64,7 +65,6 @@ export type OverrideName =
   | 'CheckRadioBox'
   | 'ChevronIndicator'
   | 'Chip'
-  | 'ChipScroller.ScrollView'
   | 'ChoiceList'
   | 'ChoiceRow'
   | 'DecorLayer'
@@ -133,6 +133,8 @@ export type ThemeConfig = {
   overrides?: Partial<Record<OverrideName, ComponentType<any>>>;
   /** Props merged under the ones a component is given, keyed like `overrides`. */
   defaultProps?: Partial<Record<OverrideName, object>>;
+  /** The scroller `ChipScroller` scrolls with. Left out, React Native's `ScrollView`. */
+  chipScrollView?: ComponentType<ScrollViewProps & { ref?: Ref<ScrollViewInstance> }>;
   labels?: Partial<ThemeLabels>;
   haptics?: Partial<ThemeHaptics>;
   numberFormat?: ThemeNumberFormat;
