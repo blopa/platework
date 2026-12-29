@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "platework example",
+    "slug": "platework-example",
+    "platforms": ["ios", "android", "web"],
+    "web": {
+      "bundler": "metro"
+    },
+    "userInterfaceStyle": "automatic"
+  }
+}

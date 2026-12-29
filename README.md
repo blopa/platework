@@ -1,1 +1,191 @@
-# musclog-theme
+# platework
+
+A plated design system for React Native, Expo and the web: thick outlines, hard offset plates instead of soft
+shadows, cut slabs, stickers and a heavy italic display face. Nine colour themes, about fifty components, and a way
+to replace any of them with your own.
+
+It draws one look, the plated one. Everything about that look can be changed from your app: colours come from the
+theme, shape comes from a set of numbers called the skin, and a component you want drawn differently can be swapped
+for yours.
+
+## Install
+
+There is no npm release. Install it from git, pinned to a commit or a tag:
+
+```bash
+npm install "platework@github:blopa/musclog-theme#<commit or tag>"
+```
+
+It ships TypeScript source, which your bundler compiles along with your app. It needs these next to it:
+
+```bash
+npm install nativewind react-native-reanimated react-native-svg lucide-react-native @react-native-community/slider
+npm install --save-dev tailwindcss@3
+```
+
+In an Expo app use `npx expo install` for the first line, so you get the versions your SDK expects. Web also needs
+`react-dom` and `react-native-web`.
+
+## Set up
+
+The components are styled with [NativeWind 4](https://www.nativewind.dev/docs/getting-started/installation), so set
+that up first. Then add the preset, and tell Tailwind to read the library's classes:
+
+```js
+// tailwind.config.js
+const platework = require('platework/tailwind-preset');
+
+module.exports = {
+  content: ['./App.tsx', './src/**/*.{ts,tsx}', platework.contentPath],
+  presets: [require('nativewind/preset'), platework],
+};
+```
+
+Wrap your app:
+
+```tsx
+import { Button, ThemeProvider } from 'platework';
+import { expoFontLoader } from 'platework/expo';
+
+const config = { fontLoader: expoFontLoader };
+
+export default function App() {
+  return (
+    <ThemeProvider themeId="kinetic-scope" config={config}>
+      <Button label="Start" onPress={() => {}} />
+    </ThemeProvider>
+  );
+}
+```
+
+Keep `config` outside the component, or in a `useMemo`, so it stays the same object between renders.
+
+`examples/expo` is a complete app with all of this in place.
+
+### The display font
+
+Headings use Rubik ExtraBold Italic, which is in `assets/fonts/rubik` (SIL Open Font License).
+
+- **Expo:** pass `expoFontLoader` as above. It needs `expo-font`.
+- **React Native without Expo:** add `Rubik-ExtraBoldItalic.ttf` to your native projects as it is (`react-native-asset`
+  does this), then tell the library its name and that it is always there:
+
+  ```tsx
+  const skin = { displayFont: { family: 'Rubik-ExtraBoldItalic' } };
+  const config = { fontLoader: { isLoaded: () => true, load: async () => {} } };
+
+  <ThemeProvider skin={skin} config={config}>
+    …
+  </ThemeProvider>;
+  ```
+
+- **Web:** an `@font-face` your page declares under `Rubik_800ExtraBold_Italic` is used without a loader.
+
+Until the font is ready, or without a loader, headings use the system font.
+
+## Themes
+
+| Theme                 | Mode  | Accent                             |
+| --------------------- | ----- | ---------------------------------- |
+| `kinetic-scope`       | dark  | lime (the default)                 |
+| `kinetic-depth`       | dark  | emerald                            |
+| `kinetic-shock`       | dark  | pink                               |
+| `kinetic-volt`        | dark  | yellow                             |
+| `kinetic-varia`       | dark  | orange                             |
+| `kinetic-retro`       | dark  | light green, with bright 90s tones |
+| `kinetic-light`       | light | emerald                            |
+| `kinetic-blush`       | light | raspberry                          |
+| `kinetic-retro-light` | light | deep green, with bright 90s tones  |
+
+`useTheme()` gives you the colours, spacing, type sizes and skin of the current one.
+
+## Make it yours
+
+From the smallest change to the largest:
+
+**1. Style one element.** Controls take `className` and `style`, applied to their outer box.
+
+```tsx
+<Button label="Save" className="mt-4" style={{ alignSelf: 'center' }} />
+```
+
+**2. Change a component's defaults everywhere.**
+
+```tsx
+const config = { defaultProps: { Button: { size: 'lg', width: 'full' } } };
+```
+
+**3. Change the shape of everything.** The skin is plain numbers. Pass the ones you want different.
+
+```tsx
+const SOFTER = {
+  cut: { chamfer: 0, slant: 0, jitter: 0 },
+  outline: { regular: 1, strong: 2 },
+  plateOffset: { sm: 2, md: 3, lg: 4 },
+};
+
+<ThemeProvider skin={SOFTER}>…</ThemeProvider>;
+```
+
+`isPlated={false}` sets all of them to zero: no plates, no outlines, no decoration.
+
+**4. Replace a component, or one part of it.** Your component gets the same props, and is used wherever the library
+draws the original, inside other components too.
+
+```tsx
+import type { ButtonProps, TextInputBoxProps } from 'platework';
+
+function MyButton({ label, onPress }: ButtonProps) {
+  /* … */
+}
+
+// Only the box around the field: focus, errors and the keyboard keep working.
+function MyInputBox({ children, focused, invalid }: TextInputBoxProps) {
+  /* … */
+}
+
+const config = { overrides: { Button: MyButton, 'TextInput.Box': MyInputBox } };
+```
+
+`OverrideName` lists every name you can use, so a typo is a type error. A name with a dot is one part of a component.
+
+Musclog, the app this comes from, uses this to keep a second, flat look: it passes its flat components as `overrides`
+when someone turns the plates off.
+
+## Text, haptics and numbers
+
+The library has no opinion on these. Pass what your app uses:
+
+```tsx
+const config = {
+  labels: { back: t('back'), increase: t('increase') },
+  haptics: { selection: () => Haptics.selectionAsync(), toggle: () => Haptics.selectionAsync() },
+  numberFormat: { locale: 'pt-BR', formatInteger, formatDecimal },
+};
+```
+
+Labels are English and haptics are off until you do.
+
+## If you already manage the theme
+
+`ThemeProvider` sets the colour variables NativeWind reads. An app that sets them itself can use
+`ThemeContextProvider` with a theme from `createTheme(themeId, options)`: it passes the theme down and renders nothing.
+
+## Working on the library
+
+```bash
+npm install
+npm test
+npm run typecheck
+npm run format
+```
+
+To see a change, reinstall the library in the example with `npm install platework` in `examples/expo`, then
+`npm run web`.
+
+A new theme is a file in `themes/` and a line in `theme/registry.js`.
+
+## License
+
+GPL-3.0-or-later. An app that includes this library and is distributed to others has to be released under a
+compatible license too.

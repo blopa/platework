@@ -1,0 +1,67 @@
+import { useLabels } from '../../config/hooks';
+import { Trash2 } from 'lucide-react-native';
+import { FC } from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+
+import { useTheme } from '../../hooks/useTheme';
+
+type DeleteActionButtonProps = {
+  onPress: () => void;
+  selectedCount: number;
+};
+
+export const DeleteActionButton: FC<DeleteActionButtonProps> = ({ onPress, selectedCount }) => {
+  const theme = useTheme();
+  const labels = useLabels();
+
+  const errorBg = theme.colors.status.error;
+
+  return (
+    <View
+      style={{
+        alignSelf: 'stretch',
+        borderRadius: theme.borderRadius.lg,
+        overflow: 'hidden',
+        backgroundColor: errorBg,
+        borderWidth: theme.borderWidth.medium,
+        borderColor: errorBg,
+        shadowColor: theme.colors.text.onAccent,
+        shadowOffset: theme.shadowOffset.md,
+        shadowOpacity: theme.colors.opacity.subtle,
+        shadowRadius: theme.shadows.radius3.shadowRadius,
+        elevation: theme.elevation.md,
+      }}
+    >
+      <TouchableOpacity
+        activeOpacity={0.88}
+        onPress={onPress}
+        style={{
+          alignSelf: 'stretch',
+          paddingVertical: theme.spacing.padding.sm,
+          paddingHorizontal: theme.spacing.padding.md,
+        }}
+      >
+        <View
+          style={{
+            width: '100%',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: theme.spacing.gap.sm,
+          }}
+        >
+          <Trash2 size={theme.iconSize.sm} color={theme.colors.text.primary} />
+          <Text
+            style={{
+              color: theme.colors.text.primary,
+              fontWeight: theme.typography.fontWeight.bold,
+              fontSize: theme.typography.fontSize.sm,
+            }}
+          >
+            {selectedCount === 1 ? labels.deleteItem : labels.deleteItems}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+};

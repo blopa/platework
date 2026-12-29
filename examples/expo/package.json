@@ -1,0 +1,32 @@
+{
+  "name": "platework-expo-example",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web"
+  },
+  "dependencies": {
+    "expo": "~58.1.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-web": "^0.21.4",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.3",
+    "react-native-svg": "15.16.0",
+    "react-native-safe-area-context": "~5.11.1",
+    "nativewind": "4.2.7",
+    "lucide-react-native": "1.95.0",
+    "@react-native-community/slider": "5.2.1",
+    "expo-font": "~58.0.12",
+    "platework": "file:../.."
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19",
+    "babel-preset-expo": "~58.0.31",
+    "typescript": "~6.0.3",
+    "@types/react": "~19.3.4"
+  }
+}
