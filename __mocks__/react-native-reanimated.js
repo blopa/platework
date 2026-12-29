@@ -11,6 +11,7 @@ module.exports = {
   interpolateColor: (_value, _input, output) => output[0],
   LayoutAnimationConfig: ({ children }) => children,
   LinearTransition: { springify: () => ({ damping: () => ({ stiffness: () => undefined }) }) },
+  runOnJS: (fn) => fn,
   ReduceMotion: { Always: 'always', Never: 'never', System: 'system' },
   useSharedValue: (initial) => {
     const [shared] = React.useState(() => ({

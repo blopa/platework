@@ -3,6 +3,8 @@ import type { ComponentType } from 'react';
 export type ThemeLabels = {
   add: string;
   back: string;
+  cancel: string;
+  close: string;
   decrease: string;
   decreaseValue: string;
   deleteItem: string;
@@ -17,7 +19,10 @@ export type ThemeLabels = {
   moreOptions: string;
   moveDown: string;
   moveUp: string;
+  nextMonth: string;
   notes: string;
+  previousMonth: string;
+  scrollDown: string;
   showValue: string;
   tryAgain: string;
   unlink: string;
@@ -50,35 +55,50 @@ export type OverrideName =
   | 'Accordion.Segment'
   | 'BackButton'
   | 'Button'
+  | 'CalendarMonth.Day'
   | 'CheckBoxIndicator'
   | 'CheckRadioBox'
   | 'ChevronIndicator'
   | 'Chip'
+  | 'ChipScroller.ScrollView'
   | 'ChoiceList'
   | 'ChoiceRow'
   | 'DecorLayer'
+  | 'DialogHeader.CloseKey'
+  | 'DialogHeader.Frame'
+  | 'DialogSurface'
   | 'GenericCard'
+  | 'HeaderBar.Frame'
   | 'IconButton'
   | 'ListAddButton'
   | 'ListGroup'
   | 'ListRow'
   | 'MenuButton'
+  | 'ModalFooter'
+  | 'ModalHeader.Accent'
+  | 'ModalHeader.Frame'
   | 'NewNumericalInput.Box'
   | 'NewNumericalInput.StepButton'
   | 'NumericInput.Box'
   | 'NumericInput.StepButton'
   | 'NumericTextField.Box'
   | 'OptionsMultiSelector.Row'
+  | 'OptionsSelector.Row'
   | 'PickerButton'
   | 'ProgressBar'
   | 'QuoteCallout'
+  | 'ScrollCueKey'
   | 'SectionLabel'
   | 'SegmentedControl'
+  | 'SheetGrip'
+  | 'SheetSurface'
   | 'SkinBox'
   | 'SkinPressable'
   | 'SkinSurface'
   | 'SkinTag'
   | 'Slider'
+  | 'Snackbar.Body'
+  | 'StatStrip.Tiles'
   | 'StepperInlineInput.Box'
   | 'StepperInlineInput.StepButton'
   | 'StepperInput.StepKey'

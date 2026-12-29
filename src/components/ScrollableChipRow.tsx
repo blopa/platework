@@ -1,0 +1,68 @@
+import { View } from 'react-native';
+
+import { useTheme } from '../hooks/useTheme';
+import { Chip, type ChipIdleStyle } from './Chip';
+import { ChipScroller } from './ChipScroller';
+
+type ChipRowOption<Id extends string> = {
+  id: Id;
+  label: string;
+};
+
+export type ScrollableChipRowProps<Id extends string> = {
+  tabs: ChipRowOption<Id>[];
+  activeTab: Id;
+  onTabChange: (tabId: Id) => void;
+  containerClassName?: string;
+  showContainer?: boolean;
+  inset?: 'base' | 'xl';
+  verticalPadding?: number;
+  withCheckmark?: boolean;
+  idleStyle?: ChipIdleStyle;
+  role?: 'radio';
+};
+
+export function ScrollableChipRow<Id extends string = string>({
+  tabs,
+  activeTab,
+  onTabChange,
+  containerClassName,
+  showContainer = true,
+  inset,
+  verticalPadding,
+  withCheckmark,
+  idleStyle,
+  role,
+}: ScrollableChipRowProps<Id>) {
+  const theme = useTheme();
+
+  const content = (
+    <ChipScroller
+      accessibilityRole={role ? 'radiogroup' : undefined}
+      verticalPadding={verticalPadding}
+      contentContainerStyle={
+        inset ? { paddingHorizontal: theme.spacing.padding[inset] } : undefined
+      }
+    >
+      {tabs.map((tab) => (
+        <Chip
+          key={tab.id}
+          variant="tab"
+          role={role ?? 'button'}
+          label={tab.label}
+          selected={activeTab === tab.id}
+          onPress={() => onTabChange(tab.id)}
+          checkmark={withCheckmark}
+          idleStyle={idleStyle}
+          testID={`chip-row-${tab.label}`}
+        />
+      ))}
+    </ChipScroller>
+  );
+
+  if (!showContainer) {
+    return content;
+  }
+
+  return <View className={containerClassName || 'mb-4'}>{content}</View>;
+}

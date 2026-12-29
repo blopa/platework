@@ -1,7 +1,7 @@
 # platework
 
 A plated design system for React Native, Expo and the web: thick outlines, hard offset plates instead of soft
-shadows, cut slabs, stickers and a heavy italic display face. Nine colour themes, about fifty components, and a way
+shadows, cut slabs, stickers and a heavy italic display face. Nine colour themes, about seventy components, and a way
 to replace any of them with your own.
 
 It draws one look, the plated one. Everything about that look can be changed from your app: colours come from the
@@ -159,6 +159,28 @@ const config = { overrides: { Button: MyButton, 'TextInput.Box': MyInputBox } };
 
 Musclog, the app this comes from, uses this to keep a second, flat look: it passes its flat components as `overrides`
 when someone turns the plates off.
+
+## Headers, sheets, dialogs and snackbars
+
+The library draws these and leaves the behaviour to your app: `SheetSurface`, `SheetHeader`, `CenteredDialog`,
+`ConfirmationDialog`, `ModalHeader`, `ModalFooter` and `HeaderBar` are the box and what is in it. The modal window, the
+backdrop, the drag gesture, safe areas and keyboard handling are yours, so they work with the libraries you already use.
+
+```tsx
+<Modal visible={visible} transparent onRequestClose={onClose}>
+  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16 }}>
+    <CenteredDialog title="Rename" onClose={onClose}>
+      …
+    </CenteredDialog>
+  </View>
+</Modal>
+```
+
+`CalendarMonth` and `MonthYearPicker` take the days and names you worked out, in any locale. `Snackbar` draws one
+message and reports when it is swiped away: which message is on screen, and for how long, is up to you.
+
+`ChipScroller` scrolls with React Native's `ScrollView`. If your screens have a swipe gesture that takes the drag from
+it, pass the one from `react-native-gesture-handler` as `overrides: { 'ChipScroller.ScrollView': ScrollView }`.
 
 ## Text, haptics and numbers
 

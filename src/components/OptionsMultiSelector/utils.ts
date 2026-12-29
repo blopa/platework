@@ -14,6 +14,7 @@ export type SelectorOption<T extends string | number> = {
   icon: LucideIcon | ComponentType<{ size: number; color: string }>;
   iconBgColor: string;
   iconColor: string;
+  imageUrl?: string;
   groupId?: string;
 };
 
