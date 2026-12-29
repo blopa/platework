@@ -10,10 +10,10 @@ for yours.
 
 ## Install
 
-There is no npm release. Install it from git, pinned to a commit or a tag:
+There is no npm release. Install it from git, pinned to a [release tag](https://github.com/blopa/platework/tags):
 
 ```bash
-npm install "platework@github:blopa/musclog-theme#<commit or tag>"
+npm install "platework@github:blopa/platework#<tag>"
 ```
 
 It ships TypeScript source, which your bundler compiles along with your app. It needs these next to it:
@@ -192,6 +192,14 @@ To see a change, reinstall the library in the example with `npm install platewor
 `npm run web`.
 
 A new theme is a file in `themes/` and a line in `theme/registry.js`.
+
+Tests go in `__tests__/`, in the folder that matches `src/`. `renderWithTheme(theme, element)` from `test-utils/` draws
+an element in a theme.
+
+### Releasing
+
+On a clean `main`, run `npm version patch` (or `minor`), then `git push --follow-tags`. That commits the new version
+and tags it with the same number. CI fails on a tag that is not the version in `package.json`.
 
 ## License
 
