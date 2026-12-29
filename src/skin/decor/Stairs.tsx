@@ -16,8 +16,8 @@ export function Stairs({
   step = 10,
   color,
   outline,
-  thickness = 5,
-  outlineWidth = 2,
+  thickness = step / 2,
+  outlineWidth = step / 5,
 }: StairsProps) {
   const size = steps * step + thickness + outlineWidth * 2;
   const inset = thickness / 2 + outlineWidth;
