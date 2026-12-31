@@ -29,6 +29,11 @@ describe('longestWord', () => {
     expect(longestWord('Registrar Comida')).toBe('Registrar');
     expect(longestWord('')).toBe('');
   });
+
+  it('breaks unspaced CJK text at every character and keeps Latin words whole', () => {
+    expect(longestWord('记录训练和营养')).toHaveLength(1);
+    expect(longestWord('扫描 Nutri-Score 条码')).toBe('Nutri-Score');
+  });
 });
 
 describe('fitLabelFontSize', () => {

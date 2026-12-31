@@ -26,6 +26,7 @@ export function fitFontSize(
 
 export function longestWord(text: string): string {
   return text
+    .replace(/[\u3040-\u30ff\u3400-\u9fff\u3000-\u303f\uff00-\uffef]/g, ' $& ')
     .split(/\s+/)
     .reduce((widest, word) => (word.length > widest.length ? word : widest), '');
 }
