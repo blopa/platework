@@ -2,6 +2,7 @@ import { fireEvent } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 
 import { ConfirmationDialog } from '../../src/components/ConfirmationDialog';
+import { FLAT_OVERRIDES } from '../../src/flat/flatOverrides';
 import { createTheme } from '../../src/theme/createTheme';
 import { renderWithTheme } from '../../test-utils/renderWithTheme';
 
@@ -16,6 +17,7 @@ jest.mock('../../src/hooks/useScrollFade', () => ({
 }));
 
 const retro = createTheme('kinetic-retro');
+const flat = createTheme('kinetic-depth', { isPlated: false });
 const LONG_MESSAGE = 'A long consent message. '.repeat(60);
 
 function renderDialog(props: Partial<ComponentProps<typeof ConfirmationDialog>> = {}) {
@@ -96,5 +98,52 @@ describe('ConfirmationDialog on the memphis skin', () => {
 
     expect(queryByTestId('confirmation-modal-scroll')).toBeNull();
     expect(queryByTestId('scroll-cue')).toBeNull();
+  });
+});
+
+describe('the button row', () => {
+  const looks = [
+    { look: 'plated', theme: retro, config: undefined },
+    { look: 'flat', theme: flat, config: { overrides: FLAT_OVERRIDES } },
+  ].flatMap((entry) => [false, true].map((scrollable) => ({ ...entry, scrollable })));
+
+  const basesOf = (
+    { theme, config, scrollable }: (typeof looks)[number],
+    confirmLabel: string,
+    isLoading = false
+  ) => {
+    const { getAllByRole, unmount } = renderWithTheme(
+      theme,
+      <ConfirmationDialog
+        title="Dialog title"
+        message="Message"
+        confirmLabel={confirmLabel}
+        cancelLabel="Cancel"
+        onCancel={jest.fn()}
+        onConfirm={jest.fn()}
+        scrollable={scrollable}
+        isLoading={isLoading}
+      />,
+      config
+    );
+    const bases = getAllByRole('button').map(({ style }) => {
+      expect(style.flexGrow).toBe('1');
+
+      return parseFloat(style.flexBasis);
+    });
+    unmount();
+
+    expect(bases).toHaveLength(2);
+    expect(bases[0]).toBe(bases[1]);
+
+    return bases[0];
+  };
+
+  it.each(looks)('wraps by what its labels need ($look, scrollable $scrollable)', (entry) => {
+    const short = basesOf(entry, 'Delete');
+
+    expect(short).toBeGreaterThan(0);
+    expect(basesOf(entry, 'Den Rest wiederherstellen')).toBeGreaterThan(short);
+    expect(basesOf(entry, 'Delete', true)).toBeGreaterThan(short);
   });
 });

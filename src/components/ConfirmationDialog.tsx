@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
 
 import { useLabels } from '../config/hooks';
 import { SurfaceColorProvider } from '../context/SurfaceColorContext';
@@ -7,6 +7,7 @@ import { useScrollFade } from '../hooks/useScrollFade';
 import { useTheme } from '../hooks/useTheme';
 import { SkinBox, useSkinInk } from '../skin/SkinBox';
 import { Button } from './Button';
+import { getButtonBasis } from './buttonMetrics';
 import { DialogSurface } from './DialogSurface';
 
 export type ConfirmationVariant = 'destructive' | 'primary' | 'default';
@@ -67,6 +68,16 @@ export function ConfirmationDialog({
   const theme = useTheme();
   const labels = useLabels();
   const warningInk = useSkinInk('warning');
+  const { fontScale } = useWindowDimensions();
+  const cancelText = cancelLabel || labels.cancel;
+  const buttonStyle: ViewStyle = {
+    flexBasis: Math.max(
+      getButtonBasis(theme, cancelText, { size: 'sm', fontScale }),
+      getButtonBasis(theme, confirmLabel, { size: 'sm', fontScale, loading: isLoading })
+    ),
+    flexGrow: 1,
+    flexShrink: 1,
+  };
 
   const messageBlock = (
     <>
@@ -107,10 +118,11 @@ export function ConfirmationDialog({
   const buttons = (
     <View className="flex-row flex-wrap" style={{ gap: theme.spacing.gap.md }}>
       <Button
-        label={cancelLabel || labels.cancel}
+        label={cancelText}
         variant="outline"
         size="sm"
-        width="flex-1"
+        width="full"
+        style={buttonStyle}
         onPress={onCancel}
         disabled={isLoading}
       />
@@ -118,7 +130,8 @@ export function ConfirmationDialog({
         label={confirmLabel}
         variant={variant === 'destructive' ? 'discard' : 'accent'}
         size="sm"
-        width="flex-1"
+        width="full"
+        style={buttonStyle}
         onPress={onConfirm}
         disabled={isLoading}
         loading={isLoading}

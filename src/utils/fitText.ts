@@ -24,11 +24,38 @@ export function fitFontSize(
   return widest > 0 ? Math.min(maxSize, Math.floor(availableWidth / widest)) : maxSize;
 }
 
+const CJK_CHARACTER = /[\u3040-\u30ff\u3400-\u9fff\u3000-\u303f\uff00-\uffef]/;
+
+function wordsOf(text: string): string[] {
+  return text.replace(new RegExp(CJK_CHARACTER, 'g'), ' $& ').trim().split(/\s+/);
+}
+
 export function longestWord(text: string): string {
-  return text
-    .replace(/[\u3040-\u30ff\u3400-\u9fff\u3000-\u303f\uff00-\uffef]/g, ' $& ')
-    .split(/\s+/)
-    .reduce((widest, word) => (word.length > widest.length ? word : widest), '');
+  return wordsOf(text).reduce((widest, word) => (word.length > widest.length ? word : widest), '');
+}
+
+// Measured on bold button labels in Rubik and the system face, in ten languages.
+const BOLD_LETTER_EMS = 0.64;
+const SPACE_EMS = 0.28;
+
+function lineEms(words: string[]): number {
+  const letters = words.reduce(
+    (sum, word) => sum + (CJK_CHARACTER.test(word) ? 1 : word.length * BOLD_LETTER_EMS),
+    0
+  );
+
+  return letters + Math.max(0, words.length - 1) * SPACE_EMS;
+}
+
+/** The width, in ems, that a bold `text` needs to fit on two lines with every word whole. */
+export function twoLineEms(text: string): number {
+  const words = wordsOf(text);
+
+  return Math.min(
+    ...words.map((_, index) =>
+      Math.max(lineEms(words.slice(0, index + 1)), lineEms(words.slice(index + 1)))
+    )
+  );
 }
 
 function widestWord(texts: readonly string[]): string {

@@ -1,6 +1,8 @@
 import { readableInk } from '../../theme/color';
 import type { Theme } from '../theme/createTheme';
+import { MAX_CHROME_FONT_SCALE } from '../theme/fontScale';
 import type { PlateSize, ToneName } from '../theme/skin';
+import { twoLineEms } from '../utils/fitText';
 
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
@@ -79,6 +81,33 @@ export function getButtonMetrics(theme: Theme): Record<ButtonSize, ButtonMetrics
       gap: theme.spacing.gap.md,
     },
   };
+}
+
+type ButtonBasisOptions = { size: ButtonSize; fontScale?: number; loading?: boolean };
+
+/**
+ * The width a button needs to show `label` on two lines with every word whole. As the `flexBasis` of
+ * buttons in a wrapping row (the widest one's, for all of them, with `flexGrow`) it splits the row
+ * evenly while the labels fit and stacks the buttons when a word would break.
+ */
+export function getButtonBasis(
+  theme: Theme,
+  label: string,
+  { size, fontScale = 1, loading = false }: ButtonBasisOptions
+): number {
+  const { fontSize, gap, iconSize, paddingHorizontal } = getButtonMetrics(theme)[size];
+  const { outline, plateOffset } = theme.skin;
+  const border = Math.max(outline.regular, theme.borderWidth.thin);
+  // A loading button draws its spinner on one side and a spacer as wide on the other.
+  const spinnerRoom = loading ? 2 * (iconSize + gap) : 0;
+  const scale = Math.min(Math.max(1, fontScale), MAX_CHROME_FONT_SCALE);
+
+  return (
+    twoLineEms(label) * fontSize * scale +
+    2 * (paddingHorizontal + border) +
+    plateOffset.sm +
+    spinnerRoom
+  );
 }
 
 export function getButtonFill(

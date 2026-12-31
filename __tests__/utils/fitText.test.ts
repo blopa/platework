@@ -10,6 +10,7 @@ import {
   layoutToggleRow,
   lineHeightFor,
   longestWord,
+  twoLineEms,
 } from '../../src/utils/fitText';
 
 describe('lineHeightFor', () => {
@@ -373,5 +374,31 @@ describe('insetWidth', () => {
 
   it('goes negative rather than clamping when the box is narrower than twice the inset', () => {
     expect(insetWidth(20, 16)).toBe(-12);
+  });
+});
+
+describe('twoLineEms', () => {
+  it.each([
+    ['Restore the rest', 'the rest'],
+    ['Meine Daten ersetzen', 'Meine Daten'],
+    ['Den Rest wiederherstellen', 'wiederherstellen'],
+  ])('breaks %p where the wider line, %p, is shortest', (text, line) => {
+    const letters = line.replace(' ', '');
+    const spaces = line.length - letters.length;
+
+    expect(twoLineEms(text)).toBeCloseTo(twoLineEms(letters) + spaces * 0.28);
+  });
+
+  it('gives a single word all of its width', () => {
+    expect(twoLineEms('  Delete  ')).toBe(twoLineEms('Delete'));
+    expect(twoLineEms('DeleteDelete')).toBeCloseTo(2 * twoLineEms('Delete'));
+    expect(twoLineEms('')).toBe(0);
+  });
+
+  it('may break unspaced CJK text at any character, each a full em wide', () => {
+    const ems = twoLineEms('残りを復元する');
+
+    expect(ems).toBeGreaterThanOrEqual(4);
+    expect(ems).toBeLessThan(7);
   });
 });
