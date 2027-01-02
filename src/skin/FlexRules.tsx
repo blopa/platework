@@ -5,7 +5,7 @@ type FlexRulesProps = { mode: 'strict' | 'compatibility'; children: ReactNode };
 
 // React Native's default rules ("compatibility") stretch a box with no set height to all the room
 // available once a child has `flexGrow`; "strict" lays out as a browser does.
-// react-native-web has no LayoutConformance.
+// react-native-web has no LayoutConformance, so the web has its own file.
 export function FlexRules({ mode, children }: FlexRulesProps) {
   if (!LayoutConformance) {
     return <>{children}</>;
