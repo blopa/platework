@@ -20,6 +20,8 @@ export function FlatOptionCard({
 
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: isSelected, disabled }}
       onPress={disabled ? undefined : onPress}
       className={disabled ? 'opacity-50' : 'active:opacity-85'}
     >

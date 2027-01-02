@@ -1,5 +1,10 @@
 import type { ReactNode } from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type {
+  AccessibilityActionEvent,
+  AccessibilityActionInfo,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
 
 import { overridable } from '../config/overridable';
 import type { DecorPlacement } from '../skin/decorTypes';
@@ -18,6 +23,8 @@ export type GenericCardProps = {
   isPressable?: boolean;
   accessibilityRole?: 'button';
   accessibilityLabel?: string;
+  accessibilityActions?: readonly AccessibilityActionInfo[];
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
   fill?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
   decor?: DecorPlacement[];

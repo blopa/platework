@@ -5,6 +5,7 @@ import { useTheme } from '../hooks/useTheme';
 
 export function FlatWeekdayPicker({
   days,
+  dayNames,
   selectedDays,
   onToggleDay,
   className,
@@ -30,7 +31,14 @@ export function FlatWeekdayPicker({
       {days.map((day, index) => {
         const isSelected = selectedDays.includes(index);
         return (
-          <Pressable key={`${day}-${index}`} onPress={() => onToggleDay(index)}>
+          <Pressable
+            key={`${day}-${index}`}
+            accessibilityRole="checkbox"
+            accessibilityLabel={dayNames?.[index] ?? day}
+            accessibilityState={{ checked: isSelected }}
+            aria-checked={isSelected}
+            onPress={() => onToggleDay(index)}
+          >
             {({ pressed }) => (
               <View
                 style={{

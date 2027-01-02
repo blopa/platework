@@ -11,6 +11,7 @@ export function FlatNewNumericalInputStepButton({
   direction,
   iconSize,
   accessibilityLabel,
+  accessibilityHint,
   onPress,
   className,
   style,
@@ -22,6 +23,7 @@ export function FlatNewNumericalInputStepButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
       onPress={onPress}
       className={className ? `flex-shrink-0 ${className}` : 'flex-shrink-0'}
       style={style}

@@ -14,7 +14,13 @@ export function FlatDialogSurface({
   const style = [{ maxWidth, maxHeight }, flatStyle];
 
   return swallowsPress ? (
-    <Pressable className={className} style={style} onPress={stopPress}>
+    <Pressable
+      accessible={false}
+      focusable={false}
+      className={className}
+      style={style}
+      onPress={stopPress}
+    >
       {children}
     </Pressable>
   ) : (

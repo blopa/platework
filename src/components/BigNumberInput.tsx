@@ -99,6 +99,7 @@ export function BigNumberInput({
       </View>
       <RNTextInput
         ref={inputRef}
+        accessibilityLabel={label}
         value={value}
         onChangeText={onChange}
         placeholder="0"

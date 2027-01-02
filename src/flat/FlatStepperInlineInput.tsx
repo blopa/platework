@@ -11,6 +11,7 @@ import { useTheme } from '../hooks/useTheme';
 export function FlatStepperInlineInputStepButton({
   direction,
   accessibilityLabel,
+  accessibilityHint,
   onPress,
   className,
   style,
@@ -23,6 +24,7 @@ export function FlatStepperInlineInputStepButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
       className={className ? `${baseClass} ${className}` : baseClass}
       style={[
         {

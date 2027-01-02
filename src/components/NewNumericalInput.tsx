@@ -26,6 +26,7 @@ export type NewNumericalInputStepButtonProps = {
   direction: 'decrease' | 'increase';
   iconSize: number;
   accessibilityLabel: string;
+  accessibilityHint?: string;
   onPress: () => void;
   className?: string;
   style?: StyleProp<ViewStyle>;
@@ -42,6 +43,7 @@ function PlatedStepButton({
   direction,
   iconSize,
   accessibilityLabel,
+  accessibilityHint,
   onPress,
   className,
   style,
@@ -53,6 +55,7 @@ function PlatedStepButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
       onPress={onPress}
       className={className ? `flex-shrink-0 ${className}` : 'flex-shrink-0'}
       style={style}
@@ -163,10 +166,12 @@ export default function NewNumericalInput({
           direction="decrease"
           iconSize={stepIconSize}
           accessibilityLabel={labels.decrease}
+          accessibilityHint={label}
           onPress={handleDecrement}
         />
         <TextInput
           ref={inputRef}
+          accessibilityLabel={label}
           value={inputValue}
           onChangeText={handleInputChange}
           onBlur={handleInputBlur}
@@ -180,6 +185,7 @@ export default function NewNumericalInput({
           direction="increase"
           iconSize={stepIconSize}
           accessibilityLabel={labels.increase}
+          accessibilityHint={label}
           onPress={handleIncrement}
         />
       </NewNumericalInputBox>

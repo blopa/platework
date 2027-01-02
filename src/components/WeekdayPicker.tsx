@@ -6,6 +6,7 @@ import { useTheme } from '../hooks/useTheme';
 
 export type WeekdayPickerProps = {
   days: string[];
+  dayNames?: string[];
   selectedDays: number[];
   onToggleDay: (index: number) => void;
   className?: string;
@@ -14,6 +15,7 @@ export type WeekdayPickerProps = {
 
 function PlatedWeekdayPicker({
   days,
+  dayNames,
   selectedDays,
   onToggleDay,
   className,
@@ -40,7 +42,14 @@ function PlatedWeekdayPicker({
       {days.map((day, index) => {
         const isSelected = selectedDays.includes(index);
         return (
-          <Pressable key={`${day}-${index}`} onPress={() => onToggleDay(index)}>
+          <Pressable
+            key={`${day}-${index}`}
+            accessibilityRole="checkbox"
+            accessibilityLabel={dayNames?.[index] ?? day}
+            accessibilityState={{ checked: isSelected }}
+            aria-checked={isSelected}
+            onPress={() => onToggleDay(index)}
+          >
             {({ pressed }) => (
               <View
                 style={{

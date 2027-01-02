@@ -16,6 +16,8 @@ export function FlatGenericCard({
   isPressable = false,
   accessibilityRole,
   accessibilityLabel,
+  accessibilityActions,
+  onAccessibilityAction,
   fill = false,
   containerStyle,
   className,
@@ -46,6 +48,8 @@ export function FlatGenericCard({
         delayLongPress={LONG_PRESS_DELAY_MS}
         accessibilityRole={accessibilityRole}
         accessibilityLabel={accessibilityLabel}
+        accessibilityActions={accessibilityActions}
+        onAccessibilityAction={onAccessibilityAction}
         accessibilityState={onLongPress ? { selected } : undefined}
         className={className ? `active:opacity-85 ${className}` : 'active:opacity-85'}
         style={resolvedStyle}

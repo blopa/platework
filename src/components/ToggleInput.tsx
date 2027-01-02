@@ -73,6 +73,8 @@ export function ToggleRow({ item, metrics }: { item: ToggleItem; metrics?: Toggl
 
   return (
     <Pressable
+      accessible={false}
+      focusable={false}
       disabled={item.disabled}
       onPress={() => !item.disabled && item.onValueChange(!item.value)}
     >

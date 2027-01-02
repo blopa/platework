@@ -20,6 +20,7 @@ export function FlatSlider({
   step = 1,
   className,
   style,
+  accessibilityLabel,
 }: SliderProps) {
   const theme = useTheme();
   const [containerWidth, setContainerWidth] = useState(0);
@@ -66,6 +67,7 @@ export function FlatSlider({
       ) : null}
 
       <SliderComponent
+        accessibilityLabel={accessibilityLabel}
         style={{
           width: '100%',
           height: theme.size['10'],

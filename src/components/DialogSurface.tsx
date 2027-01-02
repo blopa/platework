@@ -54,7 +54,13 @@ function PlatedDialogSurface({
   );
 
   return swallowsPress ? (
-    <Pressable className="w-full" style={{ maxWidth, maxHeight }} onPress={stopPress}>
+    <Pressable
+      accessible={false}
+      focusable={false}
+      className="w-full"
+      style={{ maxWidth, maxHeight }}
+      onPress={stopPress}
+    >
       {surface}
     </Pressable>
   ) : (

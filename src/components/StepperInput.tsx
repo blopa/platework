@@ -45,12 +45,19 @@ export type StepperInputProps = {
 export type StepperInputStepKeyProps = {
   kind: StepperInputStepKind;
   isPortion: boolean;
+  accessibilityHint?: string;
   onPress: () => void;
   className?: string;
   style?: StyleProp<ViewStyle>;
 };
 
-function PlatedStepKey({ kind, onPress, className, style }: StepperInputStepKeyProps) {
+function PlatedStepKey({
+  kind,
+  accessibilityHint,
+  onPress,
+  className,
+  style,
+}: StepperInputStepKeyProps) {
   const theme = useTheme();
   const skin = usePlatedSkin();
   const labels = useLabels();
@@ -66,6 +73,7 @@ function PlatedStepKey({ kind, onPress, className, style }: StepperInputStepKeyP
       face={STEP_KEY_SIZE - skin.plateOffset.sm}
       tone="primary"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
       onPress={onPress}
     >
       {(toneInk) => <Icon size={theme.iconSize.lg} color={toneInk} />}
@@ -298,6 +306,7 @@ export const StepperInput: FC<StepperInputProps> = ({
     <>
       <TextInput
         ref={inputRef}
+        accessibilityLabel={label}
         value={inputValue}
         onChangeText={handleInputChange}
         onBlur={handleInputBlur}
@@ -357,6 +366,7 @@ export const StepperInput: FC<StepperInputProps> = ({
       <View className="flex flex-row items-center gap-2 overflow-hidden">
         <StepperInputStepKey
           kind="decrease"
+          accessibilityHint={label}
           isPortion={isPortion}
           onPress={() => {
             haptics.selection();
@@ -374,6 +384,7 @@ export const StepperInput: FC<StepperInputProps> = ({
         />
         <StepperInputStepKey
           kind="increase"
+          accessibilityHint={label}
           isPortion={isPortion}
           onPress={() => {
             haptics.selection();

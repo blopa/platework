@@ -11,6 +11,7 @@ import { useTheme } from '../hooks/useTheme';
 export function FlatStepperInputStepKey({
   kind,
   isPortion,
+  accessibilityHint,
   onPress,
   className,
   style,
@@ -42,6 +43,7 @@ export function FlatStepperInputStepKey({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
     >
       <Icon size={theme.iconSize.lg} color={ink} />
     </Pressable>

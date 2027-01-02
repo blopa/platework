@@ -39,6 +39,7 @@ export type StepperInlineInputProps = {
 export type StepperInlineInputStepButtonProps = {
   direction: 'decrease' | 'increase';
   accessibilityLabel: string;
+  accessibilityHint?: string;
   onPress: () => void;
   className?: string;
   style?: StyleProp<ViewStyle>;
@@ -53,6 +54,7 @@ export type StepperInlineInputBoxProps = {
 function PlatedStepButton({
   direction,
   accessibilityLabel,
+  accessibilityHint,
   onPress,
   className,
   style,
@@ -66,6 +68,7 @@ function PlatedStepButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
       className={className ? `min-w-[40px] ${className}` : 'min-w-[40px]'}
       style={style}
       onPress={onPress}
@@ -251,6 +254,7 @@ export function StepperInlineInput({
         <StepperInlineInputStepButton
           direction="decrease"
           accessibilityLabel={labels.decrease}
+          accessibilityHint={label}
           onPress={() => {
             haptics.selection();
             if (editing) {
@@ -264,6 +268,7 @@ export function StepperInlineInput({
           <View className="w-16 items-center">
             <TextInput
               ref={inputRef}
+              accessibilityLabel={label}
               value={inputValue}
               onChangeText={handleInputChange}
               onBlur={handleInputBlur}
@@ -310,6 +315,7 @@ export function StepperInlineInput({
         <StepperInlineInputStepButton
           direction="increase"
           accessibilityLabel={labels.increase}
+          accessibilityHint={label}
           onPress={() => {
             haptics.selection();
             if (editing) {

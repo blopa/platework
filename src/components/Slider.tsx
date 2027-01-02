@@ -22,6 +22,7 @@ export type SliderProps = {
   step?: number;
   className?: string;
   style?: StyleProp<ViewStyle>;
+  accessibilityLabel?: string;
 };
 
 const PLATED_KNOB_WIDTH = 22;
@@ -42,6 +43,7 @@ function PlatedSlider({
   step = 1,
   className,
   style,
+  accessibilityLabel,
 }: SliderProps) {
   const theme = useTheme();
   const [containerWidth, setContainerWidth] = useState(0);
@@ -99,6 +101,7 @@ function PlatedSlider({
       </View>
 
       <SliderComponent
+        accessibilityLabel={accessibilityLabel}
         style={{ width: '100%', height: theme.size['10'], opacity: TOUCH_LAYER_OPACITY }}
         value={value}
         minimumValue={min}

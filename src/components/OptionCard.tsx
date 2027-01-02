@@ -43,6 +43,7 @@ function PlatedOption({
       dimmed={disabled}
       disabled={disabled}
       accessibilityRole="button"
+      accessibilityState={{ selected: isSelected, disabled }}
       onPress={disabled ? undefined : onPress}
     >
       {({ ink, inkSoft }) => (
