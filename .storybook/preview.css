@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The display font: on web the library uses a face the page declares, without a loader. */
+@font-face {
+  font-family: 'Rubik_800ExtraBold_Italic';
+  src: url('../assets/fonts/rubik/Rubik-ExtraBoldItalic.ttf') format('truetype');
+  font-display: swap;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}

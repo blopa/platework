@@ -53,7 +53,7 @@ const restrictionBlocks = () =>
   }));
 
 module.exports = defineConfig([
-  { ignores: ['node_modules/**', 'examples/**', 'coverage/**'] },
+  { ignores: ['node_modules/**', 'examples/**', 'coverage/**', 'storybook-static/**'] },
   expoConfig,
   {
     plugins: {
