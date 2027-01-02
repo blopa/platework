@@ -1,6 +1,6 @@
 {
   "name": "platework",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "A plated design system for React Native, Expo and the web: hard offset plates, cut slabs and stickers",
   "license": "GPL-3.0-or-later",
   "repository": "github:blopa/platework",
