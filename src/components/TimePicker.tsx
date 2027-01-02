@@ -157,6 +157,8 @@ export function TimePicker({ value, onChange, labels }: TimePickerProps) {
               return (
                 <Pressable
                   key={periodLabel}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: isActive }}
                   onPress={() => time.selectPeriod(pm)}
                   style={{ flex: 1 }}
                 >

@@ -103,6 +103,7 @@ export const GroupActionButton: FC<GroupActionButtonProps> = ({
       }}
     >
       <TouchableOpacity
+        accessibilityRole="button"
         activeOpacity={0.88}
         onPress={onPress}
         style={{

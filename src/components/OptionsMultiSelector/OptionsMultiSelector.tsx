@@ -431,6 +431,7 @@ export function OptionsMultiSelector<T extends string | number>({
         </Text>
         {isEditable && selectionEnabled ? (
           <Pressable
+            accessibilityRole="button"
             onPress={() => {
               try {
                 onChange([] as any);
@@ -452,7 +453,11 @@ export function OptionsMultiSelector<T extends string | number>({
           </Pressable>
         ) : null}
         {isEditable && !selectionEnabled ? (
-          <Pressable onPress={() => setSelectionEnabled(true)} className="active:opacity-80">
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setSelectionEnabled(true)}
+            className="active:opacity-80"
+          >
             <Text
               style={{
                 color: theme.colors.accent.primary,

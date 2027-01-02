@@ -31,7 +31,13 @@ export function FlatOptionsMultiSelectorRow({
   };
 
   return (
-    <Pressable onPress={onPress} disabled={disabled} style={{ flex: 1 }}>
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: selected, disabled }}
+      onPress={onPress}
+      disabled={disabled}
+      style={{ flex: 1 }}
+    >
       {({ pressed }) => (
         <View
           style={{

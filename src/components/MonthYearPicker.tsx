@@ -52,6 +52,8 @@ export function MonthYearPicker({
           {months.map((month, index) => (
             <SkinPressable
               tone={selectedMonth === index ? 'primary' : 'neutral'}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selectedMonth === index }}
               key={index}
               className={`flex-1 rounded-control border px-3 py-2 ${
                 selectedMonth === index ? 'border-accent-primary bg-tint-primary' : ''
@@ -95,6 +97,8 @@ export function MonthYearPicker({
           {years.map((year) => (
             <Pressable
               key={year}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selectedYear === year }}
               className={`border-b px-4 py-3 ${selectedYear === year ? 'bg-tint-primary' : ''}`}
               style={{
                 borderBottomColor: theme.colors.background.ink5,

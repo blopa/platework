@@ -9,10 +9,10 @@
     "textPrimary": "#0a0a0a",
     "textSecondary": "#4a4a4a",
     "textTertiary": "#5e5e5e",
-    "statusError": "#c62222",
-    "statusWarning": "#b4530a",
-    "statusAmber": "#8a6100",
-    "statusInfo": "#1d6fd6",
+    "statusError": "#c21d1f",
+    "statusWarning": "#a74700",
+    "statusAmber": "#865d00",
+    "statusInfo": "#0862c8",
     "statusIndigo": "#4f46e5",
     "statusPurple": "#8626d4",
     "inkOnAccent": "#ffffff",
@@ -26,6 +26,6 @@
     },
     "cardWash": 0,
     "statusRose": "#c0184a",
-    "statusPink": "#c02a72"
+    "statusPink": "#ba226d"
   }
 }

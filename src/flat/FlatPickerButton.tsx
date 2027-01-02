@@ -19,6 +19,7 @@ export function FlatPickerButton({
   return (
     <Pressable
       testID={testID}
+      accessibilityRole="button"
       className={className ? `${baseClass} ${className}` : baseClass}
       style={style}
       onPress={onPress}

@@ -23,6 +23,7 @@ function PlatedPickerButton({ label, icon, onPress, testID, className, style }: 
   return (
     <Pressable
       testID={testID}
+      accessibilityRole="button"
       className={className ? `w-full ${className}` : 'w-full'}
       style={style}
       onPress={onPress}

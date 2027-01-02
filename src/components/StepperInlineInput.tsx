@@ -300,7 +300,11 @@ export function StepperInlineInput({
             ) : null}
           </View>
         ) : (
-          <Pressable onPress={handleValuePress} className="w-16 items-center">
+          <Pressable
+            accessibilityRole="button"
+            onPress={handleValuePress}
+            className="w-16 items-center"
+          >
             <Text className="text-xl font-bold text-text-primary">{formatValue(value)}</Text>
             {unit ? (
               <Text

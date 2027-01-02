@@ -33,6 +33,7 @@ export const DeleteActionButton: FC<DeleteActionButtonProps> = ({ onPress, selec
       }}
     >
       <TouchableOpacity
+        accessibilityRole="button"
         activeOpacity={0.88}
         onPress={onPress}
         style={{

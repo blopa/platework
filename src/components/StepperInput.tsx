@@ -109,6 +109,7 @@ function PlatedValueSlot({
     </View>
   ) : (
     <Pressable
+      accessibilityRole="button"
       className="min-w-0 flex-1 items-center justify-center"
       onPress={onPressText}
       onLayout={onLayout}

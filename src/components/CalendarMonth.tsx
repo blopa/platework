@@ -121,6 +121,7 @@ export function CalendarMonth({
       <View className="mb-6 flex-row items-center justify-between px-1">
         <Pressable
           className="min-w-0 shrink flex-row items-center gap-1 rounded-control px-2 py-1"
+          accessibilityRole="button"
           onPress={onMonthPress}
         >
           <Text
@@ -182,6 +183,8 @@ export function CalendarMonth({
             className="h-10 items-center justify-center"
             style={{ width: '14.28%' }}
             disabled={face.disabled}
+            accessibilityRole="button"
+            accessibilityState={{ selected: face.selected, disabled: face.disabled }}
             accessibilityLabel={accessibilityLabel}
             onPress={() => onDayPress(key)}
           >

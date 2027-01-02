@@ -105,6 +105,8 @@ export function WheelPickerRows({
     return (
       <Pressable
         key={item}
+        accessibilityRole="button"
+        accessibilityState={{ selected: isSelected }}
         onPress={() => onPressRow(index)}
         style={{ alignItems: 'center', height: rowHeight, justifyContent: 'center' }}
       >

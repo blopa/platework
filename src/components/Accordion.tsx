@@ -47,7 +47,12 @@ function AccordionHeader({
   }));
 
   return (
-    <Pressable onPress={onToggle} className="overflow-hidden">
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: isOpen }}
+      onPress={onToggle}
+      className="overflow-hidden"
+    >
       <View className="flex-row items-center justify-between px-4 py-4">
         <View className="min-w-0 flex-1 flex-row items-center gap-3">
           {headerContent ? (

@@ -141,6 +141,8 @@ export function TimePicker({ value, onChange, labels }: TimePickerProps) {
             return (
               <SkinPressable
                 key={pm ? 'PM' : 'AM'}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: isActive }}
                 tone={isActive ? 'primary' : 'neutral'}
                 onPress={() => time.selectPeriod(pm)}
                 className="flex-1 items-center justify-center rounded-full py-3"

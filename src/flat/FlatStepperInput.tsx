@@ -83,6 +83,7 @@ export function FlatStepperInputValueSlot({
 
   return (
     <Pressable
+      accessibilityRole="button"
       className={`${frameClass} items-center justify-center`}
       style={frameStyle}
       onPress={onPressText}

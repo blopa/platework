@@ -40,6 +40,7 @@ export function ErrorStateCard({
 
       {onButtonPress ? (
         <SkinPressable
+          accessibilityRole="button"
           className="mt-2 flex-row items-center gap-2 rounded-control border border-accent-primary px-6 py-2 active:scale-95"
           onPress={onButtonPress}
         >

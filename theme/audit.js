@@ -24,6 +24,7 @@
  */
 const chroma = require('chroma-js');
 
+const { mixHex } = require('./color');
 const { THEME_DEFINITIONS, THEME_IDS } = require('./registry');
 const { themeColorsById } = require('./tokens');
 
@@ -32,6 +33,8 @@ const MIN_DELTA_E = 5.0;
 /** Below 1.05x a surface seam does not render on any display. */
 const MIN_SEAM = 1.05;
 const AA_NORMAL = 4.5;
+/** The strength of a `statusXTint10` fill, the ground a status badge prints its own hue on. */
+const STATUS_TINT = 0.1;
 
 /** Neutral ladder, base upward. The tinted branch separates on chroma, not lightness. */
 const LADDER = ['surfaceBase', 'surfaceCard', 'surfaceRaised', 'borderHairline'];
@@ -146,6 +149,24 @@ function checkInk(palette) {
   below('inkOnAccent', 'brandPrimary');
 
   return found;
+}
+
+/** Status hues are printed as text. `success` is left out: it is the brand colour. */
+function checkStatusInk(palette) {
+  const hues = Object.keys(palette).filter((key) => /^status[A-Z][a-z]+$/.test(key));
+
+  return hues.flatMap((hue) => {
+    const grounds = [
+      ...TEXT_GROUNDS.map((ground) => [ground, palette[ground]]),
+      ['its own tint', mixHex(palette.surfaceCard, palette[hue], STATUS_TINT)],
+    ];
+
+    return grounds.flatMap(([name, ground]) => {
+      const ratio = contrast(palette[hue], ground);
+
+      return ratio < AA_NORMAL ? [`below AA        ${ratio.toFixed(2)}:1  ${hue} on ${name}`] : [];
+    });
+  });
 }
 
 /** The Daily Summary card carries body copy too, on its own fill, in its own ink. */
@@ -290,6 +311,7 @@ function auditTheme(themeId) {
   return [
     ...checkLadder(palette),
     ...checkInk(palette),
+    ...checkStatusInk(palette),
     ...checkSummaryCard(themeColors),
     ...checkSnackbar(themeColors),
     ...checkLegends(themeColors),
