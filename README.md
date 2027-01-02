@@ -4,9 +4,37 @@ A plated design system for React Native, Expo and the web: thick outlines, hard 
 shadows, cut slabs, stickers and a heavy italic display face. Nine colour themes, about ninety components, and a way
 to replace any of them with your own.
 
+**[Browse the components in Storybook](https://jubinganga.github.io/platework/)**, and switch theme and look from its
+toolbar.
+
+![The same screen in four themes: lime on dark, emerald on light, retro on dark and raspberry on light](docs/screenshots/themes.png)
+
 It draws one look, the plated one. Everything about that look can be changed from your app: colours come from the
 theme, shape comes from a set of numbers called the skin, and a component you want drawn differently can be swapped
 for yours.
+
+- [Components](#components)
+- [Install](#install) and [set up](#set-up)
+- [Themes](#themes) and [making it yours](#make-it-yours)
+- [Working on the library](#working-on-the-library)
+
+## Components
+
+![Choice cards, buttons, cards, a calendar, number fields and a confirmation dialog](docs/screenshots/components.png)
+
+| Group      | Some of what is there                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| Buttons    | `Button`, `IconButton`, `ActionButton`, `TextButton`, `BackButton`                             |
+| Inputs     | `TextInput`, `SecretInput`, `NumericInput`, `BigNumberInput`, `StepperInput`, `Slider`         |
+| Pickers    | `CalendarMonth`, `MonthYearPicker`, `TimePicker`, `HeightPicker`, `WheelPicker`, `PickerField` |
+| Selection  | `SegmentedControl`, `Chip`, `Switch`, `ChoiceList`, `RadioCard`, `OptionCard`, `WeekdayPicker` |
+| Cards      | `GenericCard`, `PlatedBandCard`, `InfoCard`, `Accordion`, `ListGroup`, `ListRow`, `MenuList`   |
+| Stats      | `PlatedStatTile`, `StatCard`, `StatStrip`, `ProgressBar`, `StepProgressBar`                    |
+| Feedback   | `CenteredDialog`, `ConfirmationDialog`, `SheetSurface`, `Snackbar`, `EmptyStateCard`           |
+| Navigation | `HeaderBar`, `ModalHeader`, `NavBar`, `NavBarItem`, `PinnedFooter`                             |
+| Decoration | `StickerText`, `Sticker`, `SkinTag`, `MemphisBackground`                                       |
+
+[`src/index.ts`](src/index.ts) is the full list of exports.
 
 ## Install
 
@@ -108,6 +136,8 @@ const config = {
 `useTheme()` gives you the colours, spacing, type sizes and skin of the current one.
 
 ## Make it yours
+
+![The same screen plated, softened by skin numbers, and unplated](docs/screenshots/looks.png)
 
 From the smallest change to the largest:
 
@@ -239,7 +269,10 @@ npm run typecheck
 npm run format
 ```
 
-To see a change, reinstall the library in the example with `npm install platework` in `examples/expo`, then
+`npm run storybook` shows the components from `src/` at <http://localhost:6006> and reloads as you edit them. Stories
+are in `stories/`. A push to `main` publishes them to GitHub Pages (`.github/workflows/storybook.yml`).
+
+To see a change on a device, reinstall the library in the example with `npm install platework` in `examples/expo`, then
 `npm run web`.
 
 A new theme is a file in `themes/` and a line in `theme/registry.js`.
